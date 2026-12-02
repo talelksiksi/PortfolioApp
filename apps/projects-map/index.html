@@ -753,6 +753,9 @@ html[dir=rtl] .feat button{padding:5px 5px 5px 12px}
 .tiles .ksa{fill:transparent;stroke-width:2.2}.tiles .nb{fill:transparent;stroke:transparent}
 .town{fill:var(--sea-soft);fill-opacity:1;stroke:none}
 .tiles .town{fill:transparent}
+.leaflet-tile-pane{filter:saturate(.35) sepia(.08) brightness(1.02)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.82) contrast(.9)}}
+:root[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.82) contrast(.9)}
 .road{stroke:var(--rule);stroke-width:3;fill:none;stroke-linecap:round;stroke-opacity:1}.road.m{stroke-width:1.4;stroke-opacity:.8}
 .zlow .road,.tiles .road{display:none}
 .cityname{color:var(--stone);font-size:12px;font-weight:600;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land);pointer-events:none;transform:translate(-50%,8px)}
@@ -1209,7 +1212,7 @@ const map=L.map("map",{zoomControl:true,attributionControl:true,minZoom:4,maxZoo
 map.attributionControl.setPrefix(false);
 const ksaBounds=L.latLngBounds([[16.2,34.6],[32.2,55.7]]);
 map.setMaxBounds(ksaBounds.pad(.6));map.fitBounds(ksaBounds);
-const tiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap © CARTO"});
+const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
 tiles.once("tileload",()=>$("map").classList.add("tiles"));
 tiles.addTo(map);
 const toLL=ring=>ring.map(p=>[p[1],p[0]]);
