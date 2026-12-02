@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Projects map demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -810,7 +809,7 @@ html[dir=rtl] .galnav svg{transform:scaleX(-1)}
 .p-actions{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--rule);flex-wrap:wrap}
 .p-actions .btn{flex:1}
 .wa{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
-.prox{display:none}body.pro .prox{display:block}
+.prox{display:none}body.pro .prox{display:block}body.pro .btn.prox{display:inline-flex}
 .ba{position:relative;aspect-ratio:10/7;border-radius:12px;overflow:hidden;user-select:none;touch-action:pan-y}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .after{clip-path:inset(0 0 0 var(--x,50%))}
@@ -952,6 +951,7 @@ html[dir=rtl] .galnav svg{transform:scaleX(-1)}
     <div class="seg lang" role="group" aria-label="Language">
       <button id="lAr" aria-pressed="true">عربي</button>
       <button id="lEn" aria-pressed="false">EN</button>
+      <button id="lFr" aria-pressed="false">FR</button>
     </div>
     <button class="btn main bo prox" id="openBo" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="backoffice"></span></button>
   </header>
@@ -1033,6 +1033,33 @@ en:{brand:"Inox Line",tagline:"Stainless kitchens and stands",basic:"Basic",pro:
  reset:"Reset demo data",resetDone:"Demo data reset",storageFull:"Saved for this session only (browser storage is full)",
  filters:"Filters",proOn:"Pro: filters, highlights, client pages, back office",anon:"Client name hidden",
  footer:"Demo. All companies, clients and photos are fictional samples."},
+fr:{brand:"Inox Line",tagline:"Cuisines et stands en inox",basic:"Essentiel",pro:"Pro",backoffice:"Espace gestion",
+ projects:"projets",cities:"villes",clients:"clients",since:"depuis",clear:"Effacer",search:"Chercher un projet, un client ou une ville",
+ allCities:"Toutes les villes",allClients:"Tous les clients",allYears:"Toutes les années",allSaudi:"Toute l'Arabie saoudite",
+ kitchen:"Cuisine de restaurant",central:"Cuisine centrale",mall:"Kiosque en centre commercial",event:"Stand de salon",
+ client:"Client",city:"Ville",year:"Année",scope:"Travaux réalisés",about:"Le projet",photos:"photos",
+ share:"Partager sur WhatsApp",close:"Fermer",clientAll:"Tous les projets de ce client",beforeAfter:"Avant et après",
+ before:"Avant",after:"Après",video:"Visite du chantier",videoNote:"Les vidéos se lisent ici, fichiers ou YouTube",
+ highlights:"À la une",placeHint:"Touchez la carte à l'emplacement du site",cancel:"Annuler",
+ signin:"Connexion",signinSub:"Espace de gestion de l'équipe. Compte de démonstration, déjà rempli.",user:"E-mail",pass:"Mot de passe",signinBtn:"Se connecter",
+ tProjects:"Projets",tLinks:"Liens privés",tStats:"Statistiques",tUsers:"Utilisateurs",
+ addProject:"Ajouter un projet",edit:"Modifier",hide:"Masquer",show:"Afficher",del:"Supprimer",hidden:"Masqué",featured:"À la une",
+ titleEn:"Titre en anglais",titleAr:"Titre en arabe",type:"Type",descr:"Description",scopeF:"Travaux (séparés par des virgules)",
+ photosF:"Photos",photosHint:"Choisissez-les sur le téléphone ou l'ordinateur. Sans photo, des images d'exemple sont utilisées.",
+ location:"Emplacement",placeBtn:"Placer sur la carte",noLoc:"Pas encore placé",placed:"Placé",save:"Enregistrer le projet",
+ featuredF:"Mettre à la une",hiddenF:"Masquer de la carte publique",confirmDel:"Supprimer ce projet ?",yes:"Supprimer",no:"Garder",
+ saved:"Projet enregistré, il est sur la carte",deleted:"Projet supprimé",needTitle:"Ajoutez un titre et placez-le sur la carte d'abord",
+ newLink:"Nouveau lien privé",linkFor:"Préparé pour",linkForPh:"ex. : Gulf Fresh, Djeddah",pickProjects:"Projets à montrer",
+ hideNames:"Masquer les noms des clients",expires:"Valable jusqu'au",create:"Créer le lien",copy:"Copier",open:"Ouvrir",copied:"Lien copié",
+ linkMade:"Lien privé prêt",views:"vues",noLinks:"Pas encore de lien privé. Créez-en un pour votre prochain rendez-vous client.",
+ nProjects:"projets",namesHidden:"noms des clients masqués",validUntil:"valable jusqu'au",expired:"Ce lien a expiré",
+ privateFor:"Sélection préparée pour",backFull:"Retour à la carte complète",
+ totalViews:"Vues de la carte ce mois-ci",projViews:"Projets ouverts",linkViews:"Vues des liens privés",topProjects:"Projets les plus ouverts",
+ sample:"Chiffres d'exemple pour la démo. Les vrais chiffres commencent dès la mise en ligne.",
+ users:"Comptes de l'équipe",roleOwner:"Gérant, accès complet",roleOffice:"Bureau, ajoute et modifie les projets",roleSite:"Ingénieur chantier, envoie les photos",
+ reset:"Réinitialiser la démo",resetDone:"Démo réinitialisée",storageFull:"Enregistré pour cette session seulement (stockage du navigateur plein)",
+ filters:"Filtres",proOn:"Pro : filtres, projets à la une, pages client, espace gestion",anon:"Nom du client masqué",
+ footer:"Démo. Les entreprises, clients et photos sont des exemples fictifs."},
 ar:{brand:"إينوكس لاين",tagline:"مطابخ وأجنحة من الستانلس ستيل",basic:"أساسي",pro:"احترافي",backoffice:"لوحة التحكم",
  projects:"مشروع",cities:"مدينة",clients:"عميل",since:"منذ",clear:"مسح",search:"ابحث عن مشروع أو عميل أو مدينة",
  allCities:"كل المدن",allClients:"كل العملاء",allYears:"كل السنوات",allSaudi:"كامل المملكة",
@@ -1064,25 +1091,25 @@ ar:{brand:"إينوكس لاين",tagline:"مطابخ وأجنحة من الست
 
 /* ---------- reference data ---------- */
 const CITIES = {
- riyadh:{en:"Riyadh",ar:"الرياض",c:[24.7136,46.6753]}, jeddah:{en:"Jeddah",ar:"جدة",c:[21.5433,39.1728]},
- makkah:{en:"Makkah",ar:"مكة المكرمة",c:[21.3891,39.8579]}, madinah:{en:"Madinah",ar:"المدينة المنورة",c:[24.4686,39.6142]},
- dammam:{en:"Dammam",ar:"الدمام",c:[26.4207,50.0888]}, khobar:{en:"Al Khobar",ar:"الخبر",c:[26.2172,50.1971]},
- abha:{en:"Abha",ar:"أبها",c:[18.2465,42.5117]}, tabuk:{en:"Tabuk",ar:"تبوك",c:[28.3835,36.5662]},
- buraidah:{en:"Buraidah",ar:"بريدة",c:[26.326,43.975]}, taif:{en:"Taif",ar:"الطائف",c:[21.2703,40.4158]},
- alula:{en:"AlUla",ar:"العلا",c:[26.6083,37.9232]}, jazan:{en:"Jazan",ar:"جازان",c:[16.8892,42.5511]},
- hail:{en:"Hail",ar:"حائل",c:[27.5114,41.7208]}, yanbu:{en:"Yanbu",ar:"ينبع",c:[24.0895,38.0618]}
+ riyadh:{en:"Riyadh",fr:"Riyad",ar:"الرياض",c:[24.7136,46.6753]}, jeddah:{en:"Jeddah",fr:"Djeddah",ar:"جدة",c:[21.5433,39.1728]},
+ makkah:{en:"Makkah",fr:"La Mecque",ar:"مكة المكرمة",c:[21.3891,39.8579]}, madinah:{en:"Madinah",fr:"Médine",ar:"المدينة المنورة",c:[24.4686,39.6142]},
+ dammam:{en:"Dammam",ar:"الدمام",c:[26.4207,50.0888]}, khobar:{en:"Al Khobar",fr:"Al-Khobar",ar:"الخبر",c:[26.2172,50.1971]},
+ abha:{en:"Abha",ar:"أبها",c:[18.2465,42.5117]}, tabuk:{en:"Tabuk",fr:"Tabouk",ar:"تبوك",c:[28.3835,36.5662]},
+ buraidah:{en:"Buraidah",fr:"Buraydah",ar:"بريدة",c:[26.326,43.975]}, taif:{en:"Taif",fr:"Taëf",ar:"الطائف",c:[21.2703,40.4158]},
+ alula:{en:"AlUla",ar:"العلا",c:[26.6083,37.9232]}, jazan:{en:"Jazan",fr:"Jizan",ar:"جازان",c:[16.8892,42.5511]},
+ hail:{en:"Hail",fr:"Haïl",ar:"حائل",c:[27.5114,41.7208]}, yanbu:{en:"Yanbu",ar:"ينبع",c:[24.0895,38.0618]}
 };
 const CLIENTS = {
- greenbowl:{en:"Green Bowl",ar:"جرين بول",anon:{en:"Healthy food chain",ar:"سلسلة مطاعم صحية"}},
- qamh:{en:"Qamh Bakery",ar:"مخابز قمح",anon:{en:"Bakery chain",ar:"سلسلة مخابز"}},
- coral:{en:"Coral Grill",ar:"كورال جريل",anon:{en:"Seafood restaurant",ar:"مطعم مأكولات بحرية"}},
- dune:{en:"Burger Dune",ar:"برجر ديون",anon:{en:"Burger chain",ar:"سلسلة برجر"}},
- palm:{en:"Palm Square Mall",ar:"مول ساحة النخيل",anon:{en:"Shopping mall",ar:"مركز تسوق"}},
- corniche:{en:"Corniche Walk Mall",ar:"مول ممشى الكورنيش",anon:{en:"Shopping mall",ar:"مركز تسوق"}},
- expo:{en:"Gulf Kitchen Expo",ar:"معرض مطابخ الخليج",anon:{en:"Trade fair",ar:"معرض تجاري"}},
- hilltop:{en:"Hilltop Coffee",ar:"قهوة التلة",anon:{en:"Coffee chain",ar:"سلسلة مقاهٍ"}},
- sands:{en:"Red Sands Hotels",ar:"فنادق الرمال الحمراء",anon:{en:"Hotel group",ar:"مجموعة فندقية"}},
- dates:{en:"Nakheel Dates Co.",ar:"شركة نخيل للتمور",anon:{en:"Food producer",ar:"مصنع أغذية"}}
+ greenbowl:{en:"Green Bowl",ar:"جرين بول",anon:{en:"Healthy food chain",ar:"سلسلة مطاعم صحية",fr:"Chaîne de restauration saine"}},
+ qamh:{en:"Qamh Bakery",ar:"مخابز قمح",anon:{en:"Bakery chain",ar:"سلسلة مخابز",fr:"Chaîne de boulangeries"}},
+ coral:{en:"Coral Grill",ar:"كورال جريل",anon:{en:"Seafood restaurant",ar:"مطعم مأكولات بحرية",fr:"Restaurant de fruits de mer"}},
+ dune:{en:"Burger Dune",ar:"برجر ديون",anon:{en:"Burger chain",ar:"سلسلة برجر",fr:"Chaîne de burgers"}},
+ palm:{en:"Palm Square Mall",ar:"مول ساحة النخيل",anon:{en:"Shopping mall",ar:"مركز تسوق",fr:"Centre commercial"}},
+ corniche:{en:"Corniche Walk Mall",ar:"مول ممشى الكورنيش",anon:{en:"Shopping mall",ar:"مركز تسوق",fr:"Centre commercial"}},
+ expo:{en:"Gulf Kitchen Expo",ar:"معرض مطابخ الخليج",anon:{en:"Trade fair",ar:"معرض تجاري",fr:"Salon professionnel"}},
+ hilltop:{en:"Hilltop Coffee",ar:"قهوة التلة",anon:{en:"Coffee chain",ar:"سلسلة مقاهٍ",fr:"Chaîne de cafés"}},
+ sands:{en:"Red Sands Hotels",ar:"فنادق الرمال الحمراء",anon:{en:"Hotel group",ar:"مجموعة فندقية",fr:"Groupe hôtelier"}},
+ dates:{en:"Nakheel Dates Co.",ar:"شركة نخيل للتمور",anon:{en:"Food producer",ar:"مصنع أغذية",fr:"Producteur alimentaire"}}
 };
 const TYPES = ["kitchen","central","mall","event"];
 const TYPE_ICON = {
@@ -1093,6 +1120,7 @@ const TYPE_ICON = {
 };
 const SC = {
  en:{hood:"Extraction hood",line:"Cooking line",tables:"Prep tables",sinks:"Sinks and taps",shelving:"Shelving",cold:"Cold room fit-out",kettles:"Steam kettles",counter:"Service counter",kiosk:"Kiosk build",display:"Display cases",booth:"Stand design and build",install:"Installation",bakery:"Bakery benches",bar:"Coffee bar"},
+ fr:{hood:"Hotte d'extraction",line:"Ligne de cuisson",tables:"Tables de préparation",sinks:"Plonges et robinetterie",shelving:"Étagères",cold:"Aménagement chambre froide",kettles:"Marmites à vapeur",counter:"Comptoir de service",kiosk:"Fabrication du kiosque",display:"Vitrines",booth:"Conception et montage du stand",install:"Installation",bakery:"Tables de boulangerie",bar:"Bar à café"},
  ar:{hood:"شفاط تهوية",line:"خط طبخ",tables:"طاولات تحضير",sinks:"مغاسل وخلاطات",shelving:"رفوف",cold:"تجهيز غرفة تبريد",kettles:"قدور بخارية",counter:"كاونتر خدمة",kiosk:"تصنيع الكشك",display:"فاترينات عرض",booth:"تصميم وتنفيذ الجناح",install:"تركيب",bakery:"طاولات مخابز",bar:"بار قهوة"}
 };
 // [id, client, type, city, year, dLat, dLng, scopeKeys, featured, beforeAfter, video, title en, title ar, desc en, desc ar]
@@ -1190,17 +1218,19 @@ function photoSrc(ph){return ph.src||sampleImg(ph.gen,ph.seed)}
 
 /* ---------- state ---------- */
 const store={get(k,d){try{const v=localStorage.getItem("inoxmap."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("inoxmap."+k,JSON.stringify(v));return true}catch(e){return false}}};
+const FRP={"gb-cr": ["Cuisine centrale de production", "Unité de production qui cuisine et emballe les repas de toutes les succursales de la ville. Marmites à vapeur, longue ligne de préparation et chambre froide, livrées en onze semaines."], "gb-r1": ["Cuisine de la succursale Olaya", "Cuisine ouverte derrière le comptoir, avec une ligne de cuisson compacte et une hotte silencieuse."], "gb-r2": ["Cuisine de la succursale Riyad nord", "Deuxième succursale à Riyad, sur le même plan pour que le personnel passe d'un site à l'autre."], "gb-j1": ["Cuisine de la succursale de Djeddah", "Première succursale sur la côte ouest, équipée pendant une fermeture de deux semaines."], "gb-jc": ["Cuisine centrale de Djeddah", "Cuisine de production pour les succursales de Djeddah et de La Mecque."], "gb-k1": ["Cuisine de la succursale d'Al-Khobar", "Succursale de la Province orientale avec une zone séparée pour les salades."], "qm-r": ["Atelier de production de la boulangerie", "Tables à pâte, chariots de pousse et zone de lavage pour une boulangerie qui livre douze boutiques."], "qm-b": ["Boutique de Buraydah", "Comptoir de vente avec vitrines chauffantes et petit coin cuisson."], "qm-h": ["Boutique de Haïl", "Même format que Buraydah, adapté à un local plus étroit."], "co-j": ["Cuisine du restaurant en front de mer", "Cuisine complète pour un restaurant de poissons : ligne grill, préparation du poisson sur lit de glace et chambre froide."], "co-y": ["Cuisine du restaurant de Yanbu", "Cuisine plus petite pour la marina de Yanbu."], "du-r": ["Cuisine du drive", "Ligne burger rapide avec passe-plat vers la voie du drive."], "du-d": ["Cuisine de la succursale de Dammam", "Ligne burger et poste friteuse, installés en neuf jours sur place."], "du-t": ["Cuisine de la succursale de Taëf", "Succursale de la saison d'été avec stockage froid supplémentaire."], "pa-1": ["Kiosque café, rez-de-chaussée", "Kiosque rond en inox avec auvent lumineux, fabriqué en atelier et posé en une nuit."], "pa-2": ["Kiosque à jus, food court", "Bar à jus compact avec plonges intégrées et soubassement réfrigéré."], "cw-1": ["Kiosque de pâtisserie", "Kiosque d'exposition pour une marque de douceurs, verre bombé et panneaux brossés."], "cw-2": ["Îlot bar à café", "Bar à café en îlot dans l'atrium principal."], "ex-1": ["Stand de salon, hall 3", "Stand à deux façades avec comptoir de cuisine en direct, monté et démonté en quatre jours."], "ex-2": ["Stand de l'édition de Djeddah", "Structure de Riyad réutilisée avec de nouveaux panneaux et un nouveau comptoir."], "ex-3": ["Stand de l'édition de Dammam", "Stand d'angle compact pour l'édition de la Province orientale."], "hc-a": ["Café de montagne", "Bar à café et petite cuisine pour un café avec vue sur la vallée."], "hc-t": ["Kiosque du centre commercial de Tabouk", "Premier format kiosque de la marque."], "rs-u": ["Cuisine du resort dans le désert", "Cuisine principale d'un resort, avec un équipement dimensionné pour un site isolé et ses groupes électrogènes."], "rs-m": ["Cuisine banquets de l'hôtel", "Cuisine de banquets jusqu'à 600 couverts."], "rs-k": ["Cuisine principale de l'hôtel", "Cuisine prévue pour les pics de saison, avec des marmites grande capacité."], "nd-q": ["Atelier de conditionnement des dattes", "Tables de tri et d'emballage en inox alimentaire, avec postes de lavage."], "nd-j": ["Showroom de Jizan", "Comptoirs d'exposition pour un showroom de dattes."]};
 function seedProjects(){return RAW.map((a,i)=>{const [id,client,type,city,year,dl,dg,scope,fe,ba,vi,ten,tar,den,dar]=a,c=CITIES[city].c;
   const n=4+(i%3),photos=[];for(let k=0;k<n;k++)photos.push({gen:type,seed:i*10+k});
   return {id,client,type,city,year,lat:+(c[0]+dl).toFixed(4),lng:+(c[1]+dg).toFixed(4),scope,featured:!!fe,ba:!!ba,video:!!vi,hidden:false,
-   title:{en:ten,ar:tar},desc:{en:den,ar:dar},photos}})}
-let S={lang:store.get("lang","ar"),tier:store.get("tier","basic"),projects:store.get("projects",null)||seedProjects(),
+   title:{en:ten,ar:tar,fr:FRP[id]?.[0]},desc:{en:den,ar:dar,fr:FRP[id]?.[1]},photos}})}
+const LANGS=["ar","en","fr"],sharedLang=(()=>{try{return localStorage.getItem("lang")}catch(e){return null}})(),navLang=(navigator.language||"").slice(0,2).toLowerCase();
+let S={lang:[store.get("lang",null),sharedLang,navLang,"ar"].find(l=>LANGS.includes(l)),tier:store.get("tier","basic"),projects:store.get("projects",null)||seedProjects(),
   links:store.get("links",[]),views:store.get("views",{}),filters:{q:"",city:"",client:"",year:"",types:new Set(TYPES)},share:null,open:null,placing:null};
 const t=k=>T[S.lang][k]??k;
 const Lx=o=>o?(o[S.lang]||o.en||o.ar||""):"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const nf=n=>new Intl.NumberFormat(S.lang==="ar"?"ar-SA-u-nu-latn":"en").format(n);
+const nf=n=>new Intl.NumberFormat(S.lang==="ar"?"ar-SA-u-nu-latn":S.lang).format(n);
 function saveProjects(){if(!store.set("projects",S.projects))toast(t("storageFull"))}
 let toastT;function toast(m){const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2600)}
 const clientName=(p,hide)=>hide?Lx(CLIENTS[p.client]?.anon)||t("anon"):(CLIENTS[p.client]?Lx(CLIENTS[p.client]):p.clientName||"");
@@ -1235,7 +1265,7 @@ function visible(){const f=S.filters,q=f.q.trim().toLowerCase();
     if(S.share)return S.share.ids.includes(p.id);
     if(S.tier!=="pro")return true;
     if(!f.types.has(p.type))return false;if(f.city&&p.city!==f.city)return false;if(f.client&&p.client!==f.client)return false;if(f.year&&String(p.year)!==f.year)return false;
-    if(q){const hay=[p.title.en,p.title.ar,clientName(p),CITIES[p.city]?.en,CITIES[p.city]?.ar,Lx(CITIES[p.city])].join(" ").toLowerCase();if(!hay.includes(q))return false}
+    if(q){const hay=[p.title.en,p.title.ar,p.title.fr,clientName(p),CITIES[p.city]?.en,CITIES[p.city]?.ar,Lx(CITIES[p.city])].join(" ").toLowerCase();if(!hay.includes(q))return false}
     return true})}
 function render(){marks.clearLayers();const vis=visible(),z=map.getZoom();bubbleCities=new Set();
   const R=z<8.5?44:30,groups=[];
@@ -1330,12 +1360,12 @@ function applyTier(first){const pro=S.tier==="pro";document.body.classList.toggl
 $("tBasic").onclick=()=>{S.tier="basic";store.set("tier",S.tier);applyTier()};
 $("tPro").onclick=()=>{S.tier="pro";store.set("tier",S.tier);applyTier()};
 function applyLang(){const ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";
-  $("lAr").setAttribute("aria-pressed",ar);$("lEn").setAttribute("aria-pressed",!ar);
+  $("lAr").setAttribute("aria-pressed",ar);$("lEn").setAttribute("aria-pressed",S.lang==="en");$("lFr").setAttribute("aria-pressed",S.lang==="fr");
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
-  document.title=ar?"خريطة المشاريع":"Projects map";map.zoomControl.setPosition(ar?"topright":"topleft");
+  document.title={ar:"خريطة المشاريع",en:"Projects map",fr:"Carte des réalisations"}[S.lang];map.zoomControl.setPosition(ar?"topright":"topleft");
   renderFilters();renderLegend();render();if(S.open)renderPanel();renderBanner();if($("admin").classList.contains("on"))renderAdmin()}
-$("lAr").onclick=()=>{S.lang="ar";store.set("lang","ar");applyLang()};
-$("lEn").onclick=()=>{S.lang="en";store.set("lang","en");applyLang()};
+function setLang(l){S.lang=l;store.set("lang",l);try{localStorage.setItem("lang",l)}catch(e){}applyLang()}
+$("lAr").onclick=()=>setLang("ar");$("lEn").onclick=()=>setLang("en");$("lFr").onclick=()=>setLang("fr");
 $("resetView").onclick=()=>{closePanel();fitAll()};
 
 /* ---------- private link view ---------- */
@@ -1394,9 +1424,9 @@ function formHtml(){const d=draft,clientsOpts=Object.entries(CLIENTS).map(([k,c]
    <div style="display:flex;gap:10px;margin-top:10px"><button class="btn main" style="flex:1">${t("save")}</button></div>
   </form>`}
 function readForm(){const d=draft;d.title.ar=$("fTar").value.trim();d.title.en=$("fTen").value.trim();
-  const cn=$("fCl").value.trim(),match=Object.entries(CLIENTS).find(([k,c])=>c.en===cn||c.ar===cn);d.client=match?match[0]:(cn||"—");d.clientName=match?"":cn;
+  const cn=$("fCl").value.trim(),match=Object.entries(CLIENTS).find(([k,c])=>c.en===cn||c.ar===cn||c.fr===cn);d.client=match?match[0]:(cn||"—");d.clientName=match?"":cn;
   d.type=$("fTy").value;d.city=$("fCi").value;d.year=+$("fYe").value||d.year;
-  const keys=Object.keys(SC.en);d.scope=$("fSc").value.split(/[,،]/).map(s=>s.trim()).filter(Boolean).map(s=>keys.find(k=>SC.en[k]===s||SC.ar[k]===s)||s);
+  const keys=Object.keys(SC.en);d.scope=$("fSc").value.split(/[,،]/).map(s=>s.trim()).filter(Boolean).map(s=>keys.find(k=>SC.en[k]===s||SC.ar[k]===s||SC.fr[k]===s)||s);
   const de=$("fDe").value.trim();d.desc=d.isNew?{en:de,ar:de}:{...d.desc,[S.lang]:de};
   d.featured=$("fFe").checked;d.hidden=$("fHi").checked}
 function bindForm(){

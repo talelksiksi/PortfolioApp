@@ -72,7 +72,7 @@ Every window has a shareable URL, handy for proposals and outreach emails:
 | Link | Opens |
 | --- | --- |
 | `/#projects` | Projects folder |
-| `/#project/<id>` | One project (`integration-toolkit`, `batch-dosing-gateway`, `opcua-explorer`, `plant-data-logger`, `warehouse-dashboard`, `spare-parts-store`, `gp-office`, `dental-clinic`) |
+| `/#project/<id>` | One project (`integration-toolkit`, `batch-dosing-gateway`, `opcua-explorer`, `plant-data-logger`, `warehouse-dashboard`, `spare-parts-store`, `gp-office`, `dental-clinic`, `projects-map`, `sheet-to-database`) |
 | `/#about` | About_Me.txt |
 | `/#services` | Hire_Us.hlp |
 | `/#contact` | Contact form |

@@ -99,6 +99,15 @@
       <path fill="${K}" d="M9 5h14v9H9z"/><path fill="#fff" d="M10 6h12v7H10z"/>
       <path fill="#3d6d78" d="M11 8h10v1H11zM11 10h6v1h-6z"/>
       <path fill="#e7a982" d="M24 3l3 3-2 2-3-3z"/>`),
+    map: S(`
+      <path fill="${K}" d="M2 5h28v23H2z"/>
+      <path fill="#cfe0e3" d="M3 6h8v21H3zM21 6h8v21h-8z"/>
+      <path fill="#f8faf9" d="M12 6h8v21h-8z"/>
+      <path fill="${K}" d="M11 6h1v21h-1zM20 6h1v21h-1z"/>
+      <path fill="#3d6d78" d="M3 20h8v1H3zM12 17h8v1h-8zM21 14h8v1h-8z"/>
+      <path fill="${K}" d="M12 7h7v8l-2 3h-3l-2-3z"/>
+      <path fill="#e7a982" d="M13 8h5v6l-1.5 2h-2L13 14z"/>
+      <path fill="#fff" d="M15 10h1v2h-1z"/>`),
     silo: S(`
       <path fill="${K}" d="M4 3h10v14l-3 4H7l-3-4zM18 3h10v14l-3 4h-4l-3-4zM8 21h2v3h12v-3h2v5H8zM11 26h10v4H11z"/>
       <path fill="#cfd8dc" d="M5 4h8v12l-2.5 3.5h-3L5 16zM19 4h8v12l-2.5 3.5h-3L19 16z"/>

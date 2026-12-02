@@ -34,7 +34,7 @@ done
 
 # Headers: the screenshot folders are used as images by other sites (gig and profile pages).
 # One rule per folder: Cloudflare allows a single * per path.
-# The unlisted demos stay online for direct links but are kept out of search engines.
+# The two unlisted demos stay online for direct links but are kept out of search engines.
 cat > dist/_headers <<'EOF'
 /portfolio/warehouse-portal/previews/*
   Access-Control-Allow-Origin: *
@@ -57,8 +57,6 @@ cat > dist/_headers <<'EOF'
 /portfolio/warehouse-portal/*
   X-Robots-Tag: noindex
 /portfolio/tray-store-controller/*
-  X-Robots-Tag: noindex
-/portfolio/projects-map/*
   X-Robots-Tag: noindex
 EOF
 
