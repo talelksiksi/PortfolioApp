@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Liste à vérifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --sea:#3d6d78; --pine:#2f5a46; --dawn:#e7a982; --ink:#1f2e2f; --fog:#eef2f1; --muted:#5f6f70; --line:#d7dfdd; --card:#fff; --warn:#b5562b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fog); color: var(--ink); font: 16px/1.45 Archivo, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 96px; }
+  header.top { display: flex; align-items: center; gap: 12px; padding: 8px 0 14px; border-bottom: 3px solid var(--dawn); margin-bottom: 14px; }
+  header.top img { width: 48px; height: 48px; object-fit: contain; background: #fff; border-radius: 12px; padding: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  h1 { font-size: 1.35rem; line-height: 1.2; margin: 0; color: var(--sea); }
+  .sub { color: var(--muted); font-size: .9rem; }
+  .intro { margin: 0 0 10px; }
+  .how { background: #fff; border-left: 4px solid var(--dawn); border-radius: 8px; padding: 10px 12px; font-size: .95rem; margin-bottom: 8px; }
+  .progress { font-size: .9rem; color: var(--muted); margin: 6px 0 0; }
+  section { margin-top: 22px; }
+  h2 { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; color: var(--sea); margin: 0 0 10px; }
+  h2 .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sea); color: #fff; font-size: .85rem; display: grid; place-items: center; }
+  .item { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(31,46,47,.08); border: 2px solid transparent; transition: border-color .15s; }
+  .item.answered { border-color: #cfe0db; }
+  .item h3 { font-size: 1rem; margin: 0 0 2px; color: var(--ink); }
+  .item p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .choice { flex: 1 1 0; min-width: 88px; min-height: 46px; padding: 10px 8px; white-space: nowrap; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+            font: 600 .95rem Archivo, system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .choice .box { width: 18px; height: 18px; border-radius: 5px; border: 2px solid currentColor; display: grid; place-items: center; font-size: 13px; line-height: 1; opacity: .7; }
+  .choice[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+  .choice[aria-pressed="true"] .box { opacity: 1; }
+  .choice[aria-pressed="true"] .box::after { content: "✓"; }
+  .choice.no[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); }
+  .choice.later[aria-pressed="true"] { background: #7a8b8c; border-color: #7a8b8c; }
+  .fields { display: grid; gap: 8px; margin-top: 12px; }
+  .field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .field label { font-size: .92rem; color: var(--ink); min-width: 0; flex: 1 1 140px; }
+  .field .in { display: flex; align-items: center; gap: 6px; flex: 0 1 180px; }
+  input[type=text], textarea { width: 100%; font: 1rem Archivo, system-ui, sans-serif; color: var(--ink); background: #fbfcfc; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--sea); background: #fff; }
+  .field .suffix { color: var(--muted); font-size: .92rem; }
+  textarea { min-height: 46px; resize: vertical; margin-top: 10px; display: block; }
+  textarea.big { min-height: 140px; }
+  .status { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+            display: flex; justify-content: center; gap: 10px; align-items: center; font-size: .9rem; color: var(--muted); backdrop-filter: blur(6px); }
+  .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--pine); flex: none; }
+  .status.saving .dot { background: var(--dawn); }
+  .status.error .dot { background: var(--warn); }
+  .status.error { color: var(--warn); }
+  .thanks { text-align: center; color: var(--muted); margin: 26px 0 0; }
+  .center { text-align: center; color: var(--muted); padding: 60px 16px; }
+  @media (min-width: 700px) { main { padding-top: 28px; } h1 { font-size: 1.6rem; } .choice { flex: 0 0 auto; min-width: 120px; } }
+</style>
+</head>
+<body>
+<main id="app"><p class="center">Chargement…</p></main>
+<div class="status" id="status" hidden><span class="dot"></span><span id="status-text"></span></div>
+<script>
+(() => {
+  const base = location.pathname.replace(/\/+$/, '');
+  const app = document.getElementById('app'), status = document.getElementById('status'), statusText = document.getElementById('status-text');
+  let answers = {}, updatedAt = null, pending = {}, timer = null, saving = false, form = null;
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null) e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k) e.append(k);
+    return e;
+  };
+  const fmt = iso => iso ? new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  const setStatus = (kind, text) => { status.hidden = false; status.className = 'status ' + kind; statusText.textContent = text; };
+  const savedText = () => updatedAt ? 'Réponses enregistrées · ' + fmt(updatedAt) : 'Vos réponses sont enregistrées automatiquement';
+
+  function change(id, value) {
+    if (value === '') value = null;
+    if (value === null) delete answers[id]; else answers[id] = value;
+    pending[id] = value;
+    setStatus('saving', 'Enregistrement…');
+    clearTimeout(timer); timer = setTimeout(flush, 600);
+    refreshMarks();
+  }
+  async function flush() {
+    if (saving || !Object.keys(pending).length) return;
+    const set = pending; pending = {}; saving = true;
+    try {
+      const r = await fetch(base + '/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ set }) });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json(); updatedAt = d.updatedAt;
+      saving = false;
+      if (Object.keys(pending).length) return flush();
+      setStatus('ok', savedText());
+    } catch {
+      saving = false; pending = { ...set, ...pending };
+      setStatus('error', 'Pas de connexion : nouvel essai dans quelques secondes…');
+      clearTimeout(timer); timer = setTimeout(flush, 4000);
+    }
+  }
+
+  function choiceGroup(item, choices) {
+    const wrap = el('div', { class: 'choices', role: 'group', 'aria-label': item.title });
+    choices.forEach((c, i) => {
+      const cls = 'choice' + (/^non$|revoir/i.test(c) ? ' no' : /plus tard/i.test(c) ? ' later' : '');
+      const b = el('button', { type: 'button', class: cls, 'data-id': item.id, 'data-value': c, 'aria-pressed': 'false',
+        onclick: () => change(item.id, answers[item.id] === c ? null : c) }, el('span', { class: 'box' }), el('span', { text: c }));
+      wrap.append(b);
+    });
+    return wrap;
+  }
+  function textInput(id, attrs = {}, big = false) {
+    const t = big ? el('textarea', { class: 'big', 'data-id': id, ...attrs }) : attrs.rows ? el('textarea', { 'data-id': id, ...attrs }) : el('input', { type: 'text', 'data-id': id, ...attrs });
+    t.value = answers[id] || '';
+    t.addEventListener('input', () => change(id, t.value));
+    t.addEventListener('blur', () => { clearTimeout(timer); flush(); });
+    return t;
+  }
+  function refreshMarks() {
+    document.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(answers[b.dataset.id] === b.dataset.value)));
+    let total = 0, done = 0;
+    form.sections.forEach(s => s.choices && s.items.forEach(it => { total++; if (answers[it.id]) done++; }));
+    document.querySelectorAll('.item[data-item]').forEach(div => {
+      const id = div.dataset.item;
+      div.classList.toggle('answered', Object.keys(answers).some(k => k === id || k.startsWith(id + '.')));
+    });
+    const p = document.getElementById('progress');
+    if (p) p.textContent = `${done} réponse${done > 1 ? 's' : ''} sur ${total}`;
+  }
+
+  function render() {
+    app.textContent = '';
+    document.title = form.title || 'Liste à vérifier';
+    const head = el('header', { class: 'top' }, form.logo ? el('img', { src: form.logo, alt: '' }) : null,
+      el('div', {}, el('h1', { text: form.title }), form.subtitle ? el('div', { class: 'sub', text: form.subtitle }) : null));
+    app.append(head);
+    if (form.intro) app.append(el('p', { class: 'intro', text: form.intro }));
+    if (form.how) app.append(el('div', { class: 'how', text: form.how }));
+    app.append(el('p', { class: 'progress', id: 'progress' }));
+    form.sections.forEach((s, si) => {
+      const sec = el('section', {}, el('h2', {}, el('span', { class: 'n', text: String(si + 1) }), el('span', { text: s.title })));
+      if (s.intro) sec.append(el('p', { class: 'intro', text: s.intro }));
+      s.items.forEach(it => {
+        const div = el('div', { class: 'item', 'data-item': it.id });
+        if (it.title) div.append(el('h3', { text: it.title }));
+        if (it.desc) div.append(el('p', { text: it.desc }));
+        if (it.fields && it.fields.length) {
+          const fs = el('div', { class: 'fields' });
+          it.fields.forEach(f => fs.append(el('div', { class: 'field' }, el('label', { for: 'f-' + f.id, text: f.label }),
+            el('div', { class: 'in' }, textInput(f.id, { id: 'f-' + f.id, inputmode: f.numeric ? 'decimal' : null, placeholder: f.placeholder || null, autocomplete: 'off' }), f.suffix ? el('span', { class: 'suffix', text: f.suffix }) : null))));
+          div.append(fs);
+        }
+        if (s.choices) div.append(choiceGroup(it, s.choices));
+        if (it.textarea) div.append(textInput(it.id, { placeholder: it.placeholder || 'Écrivez ici…' }, true));
+        else if (it.note !== false) div.append(textInput(it.id + '.note', { rows: 1, placeholder: 'Remarque (facultatif)' }));
+        sec.append(div);
+      });
+      app.append(sec);
+    });
+    if (form.thanks) app.append(el('p', { class: 'thanks', text: form.thanks }));
+    refreshMarks();
+    setStatus('ok', savedText());
+  }
+
+  // Les réponses de l'autre personne arrivent toutes les 15 s (sauf le champ en cours de saisie)
+  async function poll() {
+    if (saving || Object.keys(pending).length || document.hidden) return;
+    try {
+      const r = await fetch(base + '/data', { cache: 'no-store' }); if (!r.ok) return;
+      const d = await r.json(); if (d.updatedAt === updatedAt) return;
+      answers = d.answers || {}; updatedAt = d.updatedAt;
+      document.querySelectorAll('[data-id]').forEach(e => { if (e.tagName !== 'BUTTON' && e !== document.activeElement) e.value = answers[e.dataset.id] || ''; });
+      refreshMarks(); setStatus('ok', savedText());
+    } catch {}
+  }
+
+  fetch(base + '/data', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { form = d.form; answers = d.answers || {}; updatedAt = d.updatedAt; render(); setInterval(poll, 15000); document.addEventListener('visibilitychange', poll); })
+    .catch(() => { app.innerHTML = '<p class="center">Cette page n\'est pas disponible. Vérifiez le lien reçu.</p>'; });
+  window.addEventListener('beforeunload', e => { if (Object.keys(pending).length || saving) { flush(); e.preventDefault(); } });
+})();
+</script>
+</body>
+</html>

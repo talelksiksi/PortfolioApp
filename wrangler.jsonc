@@ -1,11 +1,19 @@
-// Cloudflare Worker that serves cictnardc.net (static assets only).
-// Build dist/ with scripts/build-cloudflare.sh first; deploy with scripts/deploy-cloudflare.sh.
+// Cloudflare Worker that serves cictnardc.net.
+// Static assets come straight from dist/ (build it with scripts/build-cloudflare.sh first; deploy with
+// scripts/deploy-cloudflare.sh). Only /r/* (private client feedback forms) runs src/worker.js.
 {
   "name": "cictnardc",
   "compatibility_date": "2026-11-08",
+  "main": "src/worker.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "run_worker_first": ["/r/*"]
+  },
+  // Forms and answers of the private feedback pages, keyed by the SHA-256 of each link's token.
+  "kv_namespaces": [
+    { "binding": "RETOURS", "id": "d4aa3781ff9744f7b3d7ba82d51bf032" }
+  ]
 }
