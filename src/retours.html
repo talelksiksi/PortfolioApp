@@ -54,6 +54,10 @@
   .status.saving .dot { background: var(--dawn); }
   .status.error .dot { background: var(--warn); }
   .status.error { color: var(--warn); }
+  .dl { background: #fff; border-radius: 12px; padding: 14px; margin: 10px 0 4px; box-shadow: 0 1px 3px rgba(31,46,47,.08); border: 2px solid var(--sea); }
+  .dl h3 { margin: 0 0 4px; font-size: 1rem; }
+  .dl p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; white-space: pre-line; }
+  .dl a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 10px; background: var(--sea); color: #fff; text-decoration: none; font-weight: 700; }
   .thanks { text-align: center; color: var(--muted); margin: 26px 0 0; }
   .center { text-align: center; color: var(--muted); padding: 60px 16px; }
   @media (min-width: 700px) { main { padding-top: 28px; } h1 { font-size: 1.6rem; } .choice { flex: 0 0 auto; min-width: 120px; } }
@@ -66,7 +70,7 @@
 (() => {
   const base = location.pathname.replace(/\/+$/, '');
   const app = document.getElementById('app'), status = document.getElementById('status'), statusText = document.getElementById('status-text');
-  let answers = {}, updatedAt = null, pending = {}, timer = null, saving = false, form = null;
+  let answers = {}, updatedAt = null, pending = {}, timer = null, saving = false, form = null, file = null;
 
   const el = (tag, attrs = {}, ...kids) => {
     const e = document.createElement(tag);
@@ -141,6 +145,11 @@
       el('div', {}, el('h1', { text: form.title }), form.subtitle ? el('div', { class: 'sub', text: form.subtitle }) : null));
     app.append(head);
     if (form.intro) app.append(el('p', { class: 'intro', text: form.intro }));
+    if (file) {
+      const d = form.download || {}, mo = (file.size / 1048576).toFixed(0).replace('.', ',');
+      app.append(el('div', { class: 'dl' }, el('h3', { text: d.title || 'Fichier à télécharger' }), d.text ? el('p', { text: d.text }) : null,
+        el('a', { href: base + '/file', download: file.name }, el('span', { text: '⬇' }), el('span', { text: `${d.button || 'Télécharger'} (${mo} Mo)` }))));
+    }
     if (form.how) app.append(el('div', { class: 'how', text: form.how }));
     app.append(el('p', { class: 'progress', id: 'progress' }));
     form.sections.forEach((s, si) => {
@@ -182,7 +191,7 @@
 
   fetch(base + '/data', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => { form = d.form; answers = d.answers || {}; updatedAt = d.updatedAt; render(); setInterval(poll, 15000); document.addEventListener('visibilitychange', poll); })
+    .then(d => { form = d.form; file = d.file || null; answers = d.answers || {}; updatedAt = d.updatedAt; render(); setInterval(poll, 15000); document.addEventListener('visibilitychange', poll); })
     .catch(() => { app.innerHTML = '<p class="center">Cette page n\'est pas disponible. Vérifiez le lien reçu.</p>'; });
   window.addEventListener('beforeunload', e => { if (Object.keys(pending).length || saving) { flush(); e.preventDefault(); } });
 })();

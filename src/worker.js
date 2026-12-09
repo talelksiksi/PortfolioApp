@@ -3,10 +3,13 @@
 // /r/<token>            private feedback form for a client (checklist page)
 // /r/<token>/data       GET: the form and the saved answers
 // /r/<token>/answers    POST: merge changed answers  { set: { id: value, ... } }
+// /r/<token>/file       GET: optional file shared with the client (stored in parts, see below)
 //
 // Forms and answers live in the RETOURS KV namespace under the SHA-256 of the token,
 // so the token itself is never stored. Nothing about a client is in this repository:
 // a form is uploaded with `wrangler kv key put "form:<hash>" --path form.json`.
+// A file is split into parts of at most 25 MiB (the KV value limit): "file:<hash>" holds
+// { name, type, size, parts } and "file:<hash>:0" … ":<parts-1>" hold the bytes.
 import PAGE from './retours.html';
 
 const TOKEN = /^[A-Za-z0-9_-]{32,64}$/;
@@ -23,7 +26,7 @@ const PRIVATE = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const m = url.pathname.match(/^\/r\/([^/]+)(\/data|\/answers)?\/?$/);
+    const m = url.pathname.match(/^\/r\/([^/]+)(\/data|\/answers|\/file)?\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     const [, token, action = ''] = m;
     if (!TOKEN.test(token) || !env.RETOURS) return notFound();
@@ -38,7 +41,27 @@ export default {
     }
     if (action === '/data' && request.method === 'GET') {
       const saved = (await env.RETOURS.get(`answers:${key}`, 'json')) || { answers: {}, updatedAt: null };
-      return json({ form: JSON.parse(form), ...saved });
+      const file = await env.RETOURS.get(`file:${key}`, 'json');
+      return json({ form: JSON.parse(form), ...saved, file: file ? { name: file.name, size: file.size } : null });
+    }
+    if (action === '/file' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const file = await env.RETOURS.get(`file:${key}`, 'json');
+      if (!file || !(file.parts > 0)) return notFound();
+      const headers = { ...PRIVATE, 'Content-Type': file.type || 'application/octet-stream', 'Content-Length': String(file.size),
+        'Content-Disposition': `attachment; filename="${String(file.name).replace(/[^\w.() -]/g, '_')}"` };
+      if (request.method === 'HEAD') return new Response(null, { headers });
+      const { readable, writable } = new FixedLengthStream(file.size);
+      (async () => {
+        try {
+          for (let i = 0; i < file.parts; i++) {
+            const part = await env.RETOURS.get(`file:${key}:${i}`, 'stream');
+            if (!part) throw new Error('missing part ' + i);
+            await part.pipeTo(writable, { preventClose: true });
+          }
+          await writable.close();
+        } catch (e) { await writable.abort(e); }
+      })();
+      return new Response(readable, { headers });
     }
     if (action === '/answers' && request.method === 'POST') {
       if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return json({ error: 'type' }, 415);
