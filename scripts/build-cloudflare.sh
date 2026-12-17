@@ -18,6 +18,9 @@ cp website/index.html website/favicon.svg website/favicon.png website/og-image.p
    website/portfolio-desktop.jpg website/portfolio-phone.jpg dist/
 cp website/ar/index.html dist/ar/
 
+# Service pages, one folder each, served at /<page>/.
+for d in website/legacy-health-check; do cp -r "$d" dist/; done
+
 # Portfolio page, and the shared screenshots, CVs and link preview it uses.
 cp -r portfolio/. dist/portfolio/
 cp -r assets dist/portfolio/

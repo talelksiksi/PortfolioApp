@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Health Check | CICTNA RDC</title>
+<meta name="description" content="A fixed-price review of an older .NET application and its database: risks, a written report and a step-by-step plan to keep it running or move it forward. VB.NET, WinForms, .NET Framework, SQL Server, PostgreSQL.">
+<link rel="canonical" href="https://cictnardc.net/legacy-health-check/">
+<link rel="alternate" hreflang="en" href="https://cictnardc.net/legacy-health-check/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://cictnardc.net/legacy-health-check/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://cictnardc.net/legacy-health-check/?lang=ar">
+<meta name="theme-color" content="#3d6d78">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CICTNA RDC">
+<meta property="og:url" content="https://cictnardc.net/legacy-health-check/">
+<meta property="og:title" content="Legacy Health Check | CICTNA RDC">
+<meta property="og:description" content="Old .NET application or database your business depends on? A fixed-price review, a written report and a clear plan.">
+<meta property="og:image" content="https://cictnardc.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Mood: a misty northern shoreline at dawn. Forest on one side, sea on the other, the sun coming up low. */
+:root{
+  --fog:#eef2f1;
+  --mist:#f8faf9;
+  --ink:#1f2e2f;
+  --stone:#5b6b6a;
+  --rule:#d4dddb;
+  --sea:#3d6d78;
+  --sea-deep:#2c5560;
+  --sea-soft:rgba(61,109,120,.11);
+  --pine:#2f5a46;
+  --pine-soft:rgba(47,90,70,.12);
+  --dawn:#e7a982;
+  --dawn-soft:rgba(231,169,130,.22);
+  --on-accent:#ffffff;
+  --shadow:0 22px 44px -26px rgba(31,46,47,.35);
+  --glass:rgba(255,255,255,.62);
+  --glass-edge:rgba(255,255,255,.85);
+  --header:rgba(238,242,241,.78);
+  /* landscape */
+  --sky-top:#d6e2e5; --sky-mid:#e8eeee; --horizon:#f5e2d4;
+  --hill:#c2d0cd; --tree-back:#6f8c81; --tree-front:#2c4d41;
+  --sea-surface:#a8c2c6; --sea-line:rgba(255,255,255,.6); --sun:#f1c09b; --fog-c:rgba(255,255,255,.75);
+  /* closing band */
+  --deep-a:#21414a; --deep-b:#2d5a5d; --deep-ink:#e9f0ef; --deep-stone:#b3c6c4; --deep-rule:rgba(255,255,255,.14);
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fog:#121a1c; --mist:#1a2427; --ink:#e3ebea; --stone:#9db0ae; --rule:#2a3739;
+    --sea:#86b8c1; --sea-deep:#a8cdd4; --sea-soft:rgba(134,184,193,.12);
+    --pine:#86bea2; --pine-soft:rgba(134,190,162,.12);
+    --dawn:#e8a97f; --dawn-soft:rgba(232,169,127,.16);
+    --on-accent:#0f181a;
+    --shadow:0 22px 44px -26px rgba(0,0,0,.7);
+    --glass:rgba(26,36,39,.66); --glass-edge:rgba(255,255,255,.08);
+    --header:rgba(18,26,28,.78);
+    --sky-top:#111a1f; --sky-mid:#16222a; --horizon:#3a2f2c;
+    --hill:#22302f; --tree-back:#273a35; --tree-front:#13221d;
+    --sea-surface:#223639; --sea-line:rgba(255,255,255,.13); --sun:#e6a57b; --fog-c:rgba(190,210,210,.12);
+    --deep-a:#0f1d21; --deep-b:#173034; --deep-ink:#e3ebea; --deep-stone:#9db0ae;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fog);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.55}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:4px}
+html[data-lang="en"] [lang]:not([lang="en"]),
+html[data-lang="fr"] [lang]:not([lang="fr"]),
+html[data-lang="ar"] [lang]:not([lang="ar"]){display:none}
+p{margin:0}
+
+/* Arabic: its own typeface, looser lines, no tracking */
+html[data-lang="ar"]{--font:"IBM Plex Sans Arabic","Archivo",system-ui,"Segoe UI",Tahoma,sans-serif}
+html[data-lang="ar"] body{line-height:1.8}
+html[data-lang="ar"] h1,html[data-lang="ar"] h2,html[data-lang="ar"] h3,html[data-lang="ar"] .brand{letter-spacing:0}
+html[data-lang="ar"] .hero h1{line-height:1.32;font-weight:700}
+html[data-lang="ar"] h2{line-height:1.4}
+html[data-lang="ar"] h3{line-height:1.5}
+html[data-lang="ar"] .arrow{transform:scaleX(-1)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:560px){.wrap{padding-inline:16px}}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Archivo",system-ui,sans-serif;font-weight:760;font-variation-settings:"wdth" 116;letter-spacing:.01em;font-size:1rem;direction:ltr}
+.mark{width:26px;height:26px;flex:none;display:block}
+.nav{display:flex;align-items:center;gap:20px}
+.nav a.link{text-decoration:none;font-size:.92rem;color:var(--stone);font-weight:520;transition:color .2s}
+.nav a.link:hover{color:var(--ink)}
+.langs{display:flex;gap:2px;border:1px solid var(--rule);border-radius:999px;padding:2px;background:var(--mist);direction:ltr}
+.langs button{font:inherit;font-size:.78rem;font-weight:620;line-height:1.3;color:var(--stone);background:none;border:0;padding:4px 9px;border-radius:999px;cursor:pointer}
+.langs button[data-set="ar"]{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--fog)}
+.btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-weight:650;text-decoration:none;border-radius:999px;cursor:pointer;border:0;transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.btn-main{background:var(--sea);color:var(--on-accent);padding:11px 22px;box-shadow:0 10px 24px -14px var(--sea)}
+.btn-main:hover{background:var(--sea-deep);transform:translateY(-2px)}
+.btn-soft{color:var(--ink);padding:10px 20px;border:1px solid var(--rule);background:var(--glass)}
+.btn-soft:hover{border-color:var(--stone);transform:translateY(-2px)}
+.top .btn-main{padding:7px 16px;font-size:.9rem}
+.btn svg{width:16px;height:16px;flex:none}
+@media (max-width:860px){.nav a.link{display:none}.nav{gap:10px}}
+@media (max-width:480px){.top .btn-main{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 42%,var(--horizon) 82%,var(--sky-mid) 100%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:44px;align-items:start;padding-block:44px clamp(130px,13.5vw,200px)}
+.land{position:absolute;left:0;right:0;bottom:0;height:clamp(150px,14vw,260px);z-index:0;pointer-events:none}
+.land svg{display:block;width:100%;height:100%}
+.fog{position:absolute;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at center,var(--fog-c),transparent 68%);filter:blur(6px)}
+.fog.a{width:70vw;height:110px;left:-10vw;bottom:50px;animation:drift 70s ease-in-out infinite alternate}
+.fog.b{width:60vw;height:100px;right:-12vw;bottom:90px;opacity:.8;animation:drift 90s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-6vw)}to{transform:translateX(8vw)}}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--stone);border:1px solid var(--rule);border-radius:999px;padding:4px 12px 4px 9px;background:var(--glass)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pine);animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 var(--pine-soft)}50%{box-shadow:0 0 0 6px var(--pine-soft)}}
+.hero h1{margin:16px 0 0;font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.08;font-weight:740;font-variation-settings:"wdth" 116;letter-spacing:-.015em;text-wrap:balance}
+.hero h1 .line{display:block}
+.hero h1 .line.b{color:var(--sea);font-weight:520;font-variation-settings:"wdth" 108}
+.lede{margin:16px 0 0;max-width:54ch;font-size:1.06rem;color:var(--stone)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--stone)}
+.facts li{display:flex;align-items:center;gap:7px}
+.facts svg{width:15px;height:15px;color:var(--pine);flex:none}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:32px}}
+
+.panel{margin:0;position:relative;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--glass-edge);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:.8rem;color:var(--stone)}
+.lights{display:flex;gap:6px;direction:ltr}
+.lights i{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.lights i:first-child{background:var(--dawn)}
+.panel-head .live{display:flex;align-items:center;gap:8px}
+.term{margin:0;padding:14px 16px 16px;font-family:var(--mono);font-size:.8rem;line-height:1.5;color:var(--ink);min-height:17.6em;background:none;direction:ltr;text-align:left}
+.ln{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln.cmd{margin-top:7px}
+.ln.cmd:first-child{margin-top:0}
+.ln.cmd .p{color:var(--sea);user-select:none}
+.ln.out{color:var(--pine);padding-left:1.15em}
+.ln.out .tag{color:var(--stone)}
+.ln.pending{visibility:hidden}
+.cursor{display:inline-block;width:.55em;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--sea);border-radius:1px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:700px){.panel{display:none}}
+@media (prefers-reduced-motion:reduce){.cursor,.dot,.fog{animation:none}}
+
+/* ---------- sections ---------- */
+section{padding-block:52px}
+section + section{padding-top:8px}
+section.contact{padding-block:52px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;margin-bottom:22px}
+h2{margin:0;font-size:clamp(1.5rem,2.7vw,2rem);line-height:1.12;font-weight:730;font-variation-settings:"wdth" 112;letter-spacing:-.01em}
+.sec-head p{color:var(--stone);max-width:58ch;font-size:.96rem}
+@media (max-width:760px){section{padding-block:40px}section.contact{padding-block:40px}}
+
+.card{background:var(--mist);border:1px solid var(--rule);border-radius:14px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svc{background:var(--mist);border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:9px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.svc:hover{transform:translateY(-3px);border-color:var(--sea);box-shadow:var(--shadow)}
+.svc-top{display:flex;align-items:center;gap:11px}
+.icon{width:36px;height:36px;border-radius:50%;background:var(--sea-soft);color:var(--sea-deep);display:grid;place-items:center;flex:none;transition:background .3s,color .3s}
+.svc:hover .icon{background:var(--sea);color:var(--on-accent)}
+.icon svg{width:19px;height:19px}
+.svc h3{margin:0;font-size:1.02rem;line-height:1.25;font-weight:690;font-variation-settings:"wdth" 104}
+.svc p{color:var(--stone);font-size:.93rem}
+@media (max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.services{grid-template-columns:1fr}.svc{padding:15px}}
+
+/* two offers under the services */
+.offers{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.offer{border-radius:14px;border:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--mist)}
+.offer.legacy{background:linear-gradient(120deg,var(--dawn-soft),var(--mist) 70%);border-color:color-mix(in srgb,var(--dawn) 45%,var(--rule))}
+.offer-kind{align-self:flex-start;font-size:.75rem;font-weight:620;color:var(--sea-deep);background:var(--sea-soft);border-radius:999px;padding:2px 10px}
+.offer h3{margin:0;font-size:1.08rem;line-height:1.3;font-weight:700;font-variation-settings:"wdth" 104}
+.offer p{color:var(--stone);font-size:.93rem}
+.offer .go{margin-top:auto;padding-top:6px;font-weight:650;color:var(--sea-deep);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.offer .go:hover{text-decoration:underline}
+.offer .go svg{width:15px;height:15px}
+@media (max-width:760px){.offers{grid-template-columns:1fr}.offer{padding:15px}}
+
+/* process strip */
+.flow{margin-top:12px;border-radius:14px;background:linear-gradient(100deg,var(--sea-soft),var(--dawn-soft));border:1px solid var(--rule);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 26px;align-items:start}
+.flow-title{font-weight:700;font-variation-settings:"wdth" 108;font-size:1rem;max-width:9em;line-height:1.3;padding-top:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:baseline}
+.steps li::before{content:counter(s);grid-row:1 / span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--sea);color:var(--sea-deep);font-weight:700;font-size:.8rem;line-height:1;align-self:start;margin-top:1px;font-family:"Archivo",system-ui,sans-serif}
+.steps h3{margin:0;font-size:.95rem;font-weight:680}
+.steps p{font-size:.86rem;color:var(--stone)}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow-title{max-width:none}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+
+/* work */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case{background:var(--mist);border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:7px;transition:transform .3s ease,box-shadow .3s ease}
+.case:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.case-kind{align-self:flex-start;font-size:.75rem;font-weight:620;color:var(--sea-deep);background:var(--sea-soft);border-radius:999px;padding:2px 10px}
+.case h3{margin:0;font-size:1.05rem;line-height:1.3;font-weight:700;font-variation-settings:"wdth" 104}
+.case p{color:var(--stone);font-size:.93rem}
+.case-out{margin-top:auto;padding-top:9px;border-top:1px solid var(--rule);font-size:.88rem;font-weight:560;display:flex;gap:9px;align-items:baseline}
+.case-out::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--pine);transform:translateY(-1px)}
+@media (max-width:760px){.cases{grid-template-columns:1fr}.case{padding:15px}}
+
+/* about */
+.about{background:var(--mist);border:1px solid var(--rule);border-radius:14px;padding:20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.person{display:flex;flex-direction:column;gap:8px}
+.person img{width:150px;height:150px;object-fit:cover;border-radius:12px;display:block}
+.who-name{font-size:1.02rem;font-weight:720;font-variation-settings:"wdth" 108;line-height:1.25;font-family:"Archivo",system-ui,sans-serif}
+.who-role{color:var(--stone);font-size:.85rem;line-height:1.35}
+.who-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--sea-deep);text-decoration:none}
+.who-link svg{width:15px;height:15px}
+.bio p{color:var(--stone);margin:0 0 .7em;max-width:74ch;font-size:.96rem}
+.bio .bio-lead{color:var(--ink);font-size:1.08rem;line-height:1.5}
+html[data-lang="ar"] .bio .bio-lead{line-height:1.75}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;direction:ltr}
+html[data-lang="ar"] .stack{justify-content:flex-end}
+.stack li{font-family:"Archivo",system-ui,sans-serif;font-size:.8rem;font-weight:560;line-height:1.4;padding:3px 11px;border:1px solid var(--rule);border-radius:999px;background:var(--fog)}
+@media (max-width:620px){.about{grid-template-columns:1fr;padding:15px}.person{flex-direction:row;align-items:center;gap:14px}.person img{width:76px;height:76px}.person > div{display:flex;flex-direction:column;gap:3px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
+.faq details{background:var(--mist);border:1px solid var(--rule);border-radius:12px;padding:0 16px;transition:border-color .25s}
+.faq details[open]{border-color:var(--sea)}
+.faq summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:640;font-size:.97rem;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--sea);border-bottom:2px solid var(--sea);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.faq details p{margin:0 0 14px;color:var(--stone);font-size:.93rem}
+@media (max-width:800px){.faq{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* contact */
+.contact{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--deep-a),var(--deep-b));color:var(--deep-ink);margin-top:44px}
+.contact::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-120px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(231,169,130,.28),transparent 65%)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.contact h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+.contact .intro{color:var(--deep-stone);margin-top:12px;max-width:46ch}
+.trust{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.93rem}
+.trust li{display:flex;gap:11px;align-items:baseline}
+.trust li::before{content:"";flex:none;width:14px;height:8px;border-left:2px solid #bfe3cf;border-bottom:2px solid #bfe3cf;transform:rotate(-45deg) translateY(-3px)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn-ghost-light{color:var(--deep-ink);border:1px solid var(--deep-rule);background:rgba(255,255,255,.05);padding:9px 16px;font-size:.92rem}
+.btn-ghost-light:hover{border-color:var(--deep-stone);transform:translateY(-2px)}
+.btn-ghost-light svg{width:18px;height:18px}
+.btn-ghost-light .num{color:var(--deep-stone);font-weight:500}
+.btn-ghost-light[hidden]{display:none}
+.contact-card{background:rgba(255,255,255,.06);border:1px solid var(--deep-rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#contactForm{display:flex;flex-direction:column;gap:10px}
+.frow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.frow.end{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:.82rem;color:var(--deep-stone);font-weight:550}
+.field .opt{font-weight:400;opacity:.8}
+.field input,.field textarea{font:inherit;font-size:1rem;color:var(--deep-ink);background:rgba(255,255,255,.07);border:1px solid var(--deep-rule);border-radius:10px;padding:8px 12px;width:100%;transition:border-color .2s,background .2s}
+.field input[type="email"]{direction:ltr}
+html[data-lang="ar"] .field input[type="email"]{text-align:right}
+.field textarea{resize:vertical;min-height:92px;line-height:1.5}
+.field input:focus,.field textarea:focus{outline:none;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#e7a982}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstatus{font-size:.9rem;color:var(--deep-stone)}
+.fstatus.ok{color:#bfe3cf}
+.fstatus.err{color:#f1c09b}
+.contact .btn-main{background:var(--deep-ink);color:var(--deep-a);box-shadow:none}
+.contact .btn-main:hover{background:#ffffff}
+.copy{font:inherit;font-size:.78rem;font-weight:600;color:var(--deep-ink);background:transparent;border:1px solid var(--deep-rule);border-radius:999px;padding:2px 10px;cursor:pointer;margin-inline-start:6px;transition:border-color .2s}
+.copy:hover{border-color:var(--deep-stone)}
+.meta{font-size:.82rem;color:var(--deep-stone);border-top:1px solid var(--deep-rule);padding-top:11px}
+.meta a{color:var(--deep-ink);font-weight:600}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:24px}}
+@media (max-width:620px){.frow{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var(--deep-rule);font-size:.85rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px}
+.foot-brand{display:flex;align-items:center;gap:10px;color:var(--deep-ink);font-family:"Archivo",system-ui,sans-serif;font-weight:720;font-variation-settings:"wdth" 114;direction:ltr}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-links a,.foot-social a{color:var(--deep-stone);text-decoration:none;transition:color .2s}
+.foot-links a:hover,.foot-social a:hover{color:var(--deep-ink)}
+.foot-social{display:flex;gap:14px}
+.foot-social svg{width:18px;height:18px;display:block}
+.foot-legal{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-top:1px solid var(--deep-rule);padding-top:12px;font-size:.8rem}
+.nb{white-space:nowrap}
+.pf{margin-top:12px;border-radius:14px;background:linear-gradient(100deg,var(--sea-soft),var(--dawn-soft));border:1px solid var(--rule);padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.pf p{font-size:.98rem;max-width:62ch}
+.pf b{color:var(--sea-deep);font-weight:680}
+.who-name{font-family:var(--font)}
+.btn-ghost-light .num{color:var(--deep-ink);font-weight:600}
+@media (max-width:1020px){.nav a.link{display:none}.nav{gap:10px}}
+</style>
+
+<style>
+/* legacy health check page */
+.lhc-hero{padding-block:56px 30px;background:linear-gradient(170deg,var(--dawn-soft),transparent 70%)}
+.lhc-hero .tag{display:inline-block;font-size:.78rem;font-weight:640;color:var(--sea-deep);background:var(--sea-soft);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.lhc-hero h1{margin:0;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.1;font-weight:760;font-variation-settings:"wdth" 112;letter-spacing:-.015em;max-width:20ch}
+html[data-lang="ar"] .lhc-hero h1{line-height:1.35;letter-spacing:0}
+.lhc-hero .lede{margin-top:16px;color:var(--stone);font-size:1.06rem;max-width:62ch}
+.lhc-hero .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-soft{background:var(--mist);border:1px solid var(--rule);color:var(--ink);padding:10px 20px}
+.btn-soft:hover{border-color:var(--sea);transform:translateY(-2px)}
+.signs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.signs li{display:flex;gap:11px;align-items:flex-start;background:var(--mist);border:1px solid var(--rule);border-radius:12px;padding:13px 15px;font-size:.95rem}
+.signs li svg{flex:none;width:17px;height:17px;color:var(--pine);margin-top:3px}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.look{background:var(--mist);border:1px solid var(--rule);border-radius:14px;padding:17px}
+.look h3{margin:0 0 7px;font-size:1rem;font-weight:690}
+.look p{color:var(--stone);font-size:.9rem}
+.gets{list-style:none;margin:0;padding:0;display:grid;gap:9px;max-width:780px}
+.gets li{display:flex;gap:11px;align-items:flex-start;font-size:.97rem}
+.gets li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--dawn);margin-top:.55em}
+.gets b{font-weight:680}
+.why{background:var(--mist);border:1px solid var(--rule);border-radius:14px;padding:20px;max-width:860px;color:var(--stone)}
+.why p + p{margin-top:10px}
+.why b{color:var(--ink)}
+.end{background:linear-gradient(160deg,var(--deep-a),var(--deep-b));color:var(--deep-ink);border-radius:18px;padding:30px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+.end h2{font-size:clamp(1.35rem,2.6vw,1.8rem);max-width:24ch}
+.end p{color:var(--deep-stone);margin-top:8px}
+.end .row{display:flex;flex-wrap:wrap;gap:10px}
+.end .btn-main{background:var(--dawn);color:#1f2e2f;box-shadow:none}
+.end .btn-main:hover{background:#f1c09b}
+@media (max-width:980px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.signs,.looks{grid-template-columns:1fr}.end{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="mark" aria-hidden="true" focusable="false"><defs><clipPath id="hm"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#hm)"><rect width="100" height="100" fill="#d6e2e5"/><circle cx="50" cy="54" r="25" fill="#e7a982"/><rect y="52" width="100" height="48" fill="#3d6d78"/><g stroke="#f1c09b" stroke-linecap="round" fill="none"><path d="M33 63h34" stroke-width="3.6"/><path d="M39 71.5h22" stroke-width="3.2"/><path d="M44.5 79.5h11" stroke-width="2.8"/></g><g stroke="#ffffff" stroke-opacity=".38" stroke-linecap="round" fill="none" stroke-width="2.2"><path d="M75 66h13M12 74h11M70 85h9"/></g></g></svg>CICTNA RDC</a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="/#services"><span lang="en">Services</span><span lang="fr">Services</span><span lang="ar">الخدمات</span></a>
+      <a class="link" href="/#work"><span lang="en">Track record</span><span lang="fr">Expérience</span><span lang="ar">خبرتنا</span></a>
+      <a class="link" href="/portfolio/"><span lang="en">Portfolio</span><span lang="fr">Portfolio</span><span lang="ar">معرض الأعمال</span></a>
+      <a class="link" href="/#about"><span lang="en">About</span><span lang="fr">À propos</span><span lang="ar">من نحن</span></a>
+      <a class="link" href="/#faq"><span lang="en">FAQ</span><span lang="fr">FAQ</span><span lang="ar">أسئلة شائعة</span></a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="fr" aria-pressed="false">FR</button>
+        <button type="button" data-set="ar" aria-pressed="false" aria-label="العربية">عربي</button>
+      </div>
+      <a class="btn btn-main" href="/#contact"><span lang="en">Contact</span><span lang="fr">Contact</span><span lang="ar">تواصل معنا</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="lhc-hero">
+    <div class="wrap">
+      <span class="tag">Legacy Health Check</span>
+      <h1><span lang="en">Old software your business still runs on, and a clear plan for it.</span><span lang="fr">Le vieux logiciel dont votre activité dépend, et un plan clair pour lui.</span><span lang="ar">برنامج قديم ما زال عملك يعتمد عليه؟ نضع له خطة واضحة.</span></h1>
+      <p class="lede"><span lang="en">A fixed-price review of an older .NET application and its database. In three to five working days you learn what state it is in, what could break, and what to do next, in an order that keeps the business running.</span><span lang="fr">Un examen à prix fixe d'une application .NET ancienne et de sa base de données. En trois à cinq jours ouvrés, vous savez dans quel état elle est, ce qui risque de casser et quoi faire ensuite, dans un ordre qui ne bloque pas l'activité.</span><span lang="ar">فحص بسعر ثابت لتطبيق <bdi class="nb" dir="ltr">.NET</bdi> قديم ولقاعدة بياناته. خلال ثلاثة إلى خمسة أيام عمل تعرف حالته الحقيقية، وما الذي قد يتعطل، وما الخطوة التالية، بترتيب لا يوقف عملك.</span></p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="/#contact"><span lang="en">Tell us about your system</span><span lang="fr">Parlez-nous de votre système</span><span lang="ar">حدّثنا عن نظامك</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-soft" href="#how"><span lang="en">How it runs</span><span lang="fr">Comment ça se passe</span><span lang="ar">كيف يتم الفحص</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2><span lang="en">Sounds familiar?</span><span lang="fr">Ça vous parle ?</span><span lang="ar">هل يبدو هذا مألوفاً؟</span></h2></div>
+      <ul class="signs">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><span lang="en">The developer who wrote it has left, and the knowledge left with them.</span><span lang="fr">Le développeur qui l'a écrite est parti, et le savoir avec lui.</span><span lang="ar">المطوّر الذي كتبه غادر، وأخذ معه كل ما يلزم لفهمه.</span></span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><span lang="en">It runs on VB.NET, WinForms, Web Forms or an older .NET Framework, and every change feels risky.</span><span lang="fr">Elle tourne en VB.NET, WinForms, Web Forms ou sur un ancien .NET Framework, et chaque modification fait peur.</span><span lang="ar">مكتوب بـ <bdi class="nb" dir="ltr">VB.NET</bdi> أو <bdi class="nb" dir="ltr">WinForms</bdi> أو <bdi class="nb" dir="ltr">Web Forms</bdi> أو بنسخة قديمة من <bdi class="nb" dir="ltr">.NET Framework</bdi>، وكل تعديل فيه مخاطرة.</span></span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><span lang="en">It is on .NET 8 or .NET 9, which stopped receiving security updates on 10 November 2026.</span><span lang="fr">Elle est en .NET 8 ou .NET 9, qui ne reçoivent plus de mises à jour de sécurité depuis le 10 novembre 2026.</span><span lang="ar">يعمل على <bdi class="nb" dir="ltr">.NET 8</bdi> أو <bdi class="nb" dir="ltr">.NET 9</bdi>، وقد توقفت تحديثاتهما الأمنية في 10 نوفمبر 2026.</span></span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><span lang="en">The database is PostgreSQL 14 or older, out of community support since 12 November 2026, or simply slow.</span><span lang="fr">La base est en PostgreSQL 14 ou plus ancien, sans support de la communauté depuis le 12 novembre 2026, ou tout simplement lente.</span><span lang="ar">قاعدة البيانات <bdi class="nb" dir="ltr">PostgreSQL 14</bdi> أو أقدم، وقد انتهى دعمها في 12 نوفمبر 2026، أو أنها ببساطة بطيئة.</span></span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><span lang="en">Screens time out, reports take minutes, and the database keeps growing.</span><span lang="fr">Des écrans qui expirent, des rapports qui prennent des minutes, une base qui ne cesse de grossir.</span><span lang="ar">شاشات تتوقف، وتقارير تحتاج دقائق، وقاعدة بيانات تكبر بلا توقف.</span></span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><span lang="en">You have been trying to hire someone for it, and nobody suitable applies.</span><span lang="fr">Vous cherchez à recruter quelqu'un pour la reprendre, sans trouver le bon profil.</span><span lang="ar">تحاول توظيف من يتولاه، ولا يتقدم أحد مناسب.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2><span lang="en">What we look at</span><span lang="fr">Ce que nous examinons</span><span lang="ar">ما الذي نفحصه</span></h2><p><span lang="en">The application, the database under it and the way it is run, because problems rarely stay in one place.</span><span lang="fr">L'application, la base qui la porte et la façon dont elle est exploitée, car les problèmes restent rarement au même endroit.</span><span lang="ar">التطبيق، وقاعدة البيانات التي يعتمد عليها، وطريقة تشغيله، لأن المشاكل نادراً ما تبقى في مكان واحد.</span></p></div>
+      <div class="looks">
+        <article class="look"><h3><span lang="en">Code and build</span><span lang="fr">Code et build</span><span lang="ar">الكود والبناء</span></h3><p><span lang="en">Structure, dependencies and their support dates, how it builds and deploys, error handling, and the parts that change most and break most.</span><span lang="fr">Structure, dépendances et leurs dates de fin de support, build et déploiement, gestion des erreurs, et les parties qui changent et cassent le plus.</span><span lang="ar">بنية الكود، والمكتبات التي يعتمد عليها ومواعيد انتهاء دعمها، وطريقة البناء والنشر، ومعالجة الأخطاء، والأجزاء التي تتغير وتتعطل أكثر من غيرها.</span></p></article>
+        <article class="look"><h3><span lang="en">Database</span><span lang="fr">Base de données</span><span lang="ar">قاعدة البيانات</span></h3><p><span lang="en">Version and support status, slow queries and missing indexes, bloated tables, backups and whether a restore really works, and settings that cause silent errors.</span><span lang="fr">Version et support, requêtes lentes et index manquants, tables qui gonflent, sauvegardes et vraie capacité de restauration, et réglages qui provoquent des erreurs silencieuses.</span><span lang="ar">الإصدار وحالة دعمه، والاستعلامات البطيئة والفهارس الناقصة، والجداول المتضخمة، والنسخ الاحتياطية وهل يمكن الاسترجاع منها فعلاً، والإعدادات التي تسبب أخطاء صامتة.</span></p></article>
+        <article class="look"><h3><span lang="en">Running it</span><span lang="fr">Exploitation</span><span lang="ar">التشغيل</span></h3><p><span lang="en">Where it runs, logs and monitoring, who can deploy, what happens when a server restarts, and how long a recovery would take.</span><span lang="fr">Où elle tourne, journaux et supervision, qui peut déployer, ce qui se passe au redémarrage d'un serveur, et combien de temps prendrait une reprise.</span><span lang="ar">أين يعمل النظام، والسجلات والمراقبة، ومن يستطيع النشر، وماذا يحدث عند إعادة تشغيل الخادم، وكم يستغرق التعافي من عطل.</span></p></article>
+        <article class="look"><h3><span lang="en">Security basics</span><span lang="fr">Sécurité de base</span><span lang="ar">أساسيات الأمان</span></h3><p><span lang="en">Outdated libraries with known flaws, passwords in code or config files, exposed endpoints, and accounts with more rights than they need.</span><span lang="fr">Bibliothèques obsolètes aux failles connues, mots de passe dans le code ou la configuration, points d'accès exposés, comptes avec plus de droits que nécessaire.</span><span lang="ar">مكتبات قديمة فيها ثغرات معروفة، وكلمات مرور داخل الكود أو ملفات الإعداد، ونقاط وصول مكشوفة، وحسابات بصلاحيات أكثر من حاجتها.</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2><span lang="en">What you get</span><span lang="fr">Ce que vous recevez</span><span lang="ar">ما الذي تحصل عليه</span></h2></div>
+      <ul class="gets">
+        <li><span><span lang="en"><b>A written report.</b> One page in plain language for management, then the technical detail for your team.</span><span lang="fr"><b>Un rapport écrit.</b> Une page en langage clair pour la direction, puis le détail technique pour votre équipe.</span><span lang="ar"><b>تقرير مكتوب.</b> صفحة واحدة بلغة واضحة للإدارة، ثم التفاصيل التقنية لفريقك.</span></span></li>
+        <li><span><span lang="en"><b>Risks ranked</b> by impact and urgency, each with a recommended fix.</span><span lang="fr"><b>Les risques classés</b> par impact et urgence, chacun avec la correction recommandée.</span><span lang="ar"><b>المخاطر مرتبة</b> حسب أثرها وإلحاحها، ومع كل منها الحل المقترح.</span></span></li>
+        <li><span><span lang="en"><b>A roadmap with options:</b> stabilise in place, upgrade step by step, or replace one part at a time, each with an estimate.</span><span lang="fr"><b>Une feuille de route avec options :</b> stabiliser en l'état, migrer pas à pas ou remplacer une partie à la fois, chacune chiffrée.</span><span lang="ar"><b>خطة طريق بخيارات واضحة:</b> تثبيت النظام كما هو، أو تحديثه خطوة بخطوة، أو استبدال جزء منه في كل مرة، مع تقدير لكل خيار.</span></span></li>
+        <li><span><span lang="en"><b>Quick wins</b> applied straight away if you want them, always with a backup first and a check after.</span><span lang="fr"><b>Des gains rapides</b> appliqués tout de suite si vous le souhaitez, toujours avec sauvegarde avant et vérification après.</span><span lang="ar"><b>تحسينات سريعة</b> ننفذها فوراً إن رغبت، دائماً بعد نسخة احتياطية ومع تحقق بعدها.</span></span></li>
+        <li><span><span lang="en"><b>A walk-through call</b> with your team, in English, French or Arabic.</span><span lang="fr"><b>Un appel de restitution</b> avec votre équipe, en français, anglais ou arabe.</span><span lang="ar"><b>مكالمة نشرح فيها التقرير</b> لفريقك، بالعربية أو الفرنسية أو الإنجليزية.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="flow">
+        <div class="flow-title"><span lang="en">How it runs</span><span lang="fr">Comment ça se passe</span><span lang="ar">كيف يتم الفحص</span></div>
+        <ol class="steps">
+        <li><h3><span lang="en">A short call</span><span lang="fr">Un court échange</span><span lang="ar">مكالمة قصيرة</span></h3><p><span lang="en">Thirty minutes on what the system does and what worries you. NDA signed first if you want one.</span><span lang="fr">Trente minutes sur ce que fait le système et ce qui vous inquiète. Accord de confidentialité signé avant, si vous le souhaitez.</span><span lang="ar">نصف ساعة عمّا يفعله النظام وما يقلقك فيه، ونوقّع اتفاقية السرّية أولاً إن أردت.</span></p></li>
+        <li><h3><span lang="en">Access</span><span lang="fr">Accès</span><span lang="ar">الوصول</span></h3><p><span lang="en">A copy of the code and a database backup, or read-only access through your VPN. Nothing changes in production.</span><span lang="fr">Une copie du code et une sauvegarde de la base, ou un accès en lecture via votre VPN. Rien ne change en production.</span><span lang="ar">نسخة من الكود ونسخة احتياطية من قاعدة البيانات، أو وصول للقراءة فقط عبر <bdi class="nb" dir="ltr">VPN</bdi>. لا يتغير شيء في النظام الفعلي.</span></p></li>
+        <li><h3><span lang="en">The review</span><span lang="fr">L'examen</span><span lang="ar">الفحص</span></h3><p><span lang="en">Three to five working days depending on size, with a message straight away if anything urgent turns up.</span><span lang="fr">Trois à cinq jours ouvrés selon la taille, avec un message immédiat si quelque chose d'urgent apparaît.</span><span lang="ar">من ثلاثة إلى خمسة أيام عمل حسب حجم النظام، ونخبرك فوراً إن ظهر ما هو عاجل.</span></p></li>
+        <li><h3><span lang="en">Report and next step</span><span lang="fr">Rapport et suite</span><span lang="ar">التقرير والخطوة التالية</span></h3><p><span lang="en">We walk you through it. You decide what happens next: we do the work, your team does it, or nothing.</span><span lang="fr">Nous vous le présentons. Vous décidez de la suite : nous réalisons les travaux, votre équipe s'en charge, ou rien.</span><span lang="ar">نشرحه لك، والقرار لك بعد ذلك: ننفذ العمل نحن، أو يتولاه فريقك، أو لا شيء.</span></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2><span lang="en">Why us</span><span lang="fr">Pourquoi nous</span><span lang="ar">لماذا نحن</span></h2></div>
+      <div class="why">
+        <p><span lang="en"><b>Ten years keeping software running on sites that work day and night</b>, much of it code that nobody else wanted to open. Talel Ksiksi taught VB.NET and .NET before building production systems with them, and is as comfortable in a twenty-year-old WinForms project as in .NET 10.</span><span lang="fr"><b>Dix ans à faire tourner du logiciel sur des sites qui travaillent jour et nuit</b>, souvent du code que personne ne voulait ouvrir. Talel Ksiksi a enseigné VB.NET et .NET avant de bâtir des systèmes en production avec, et il est aussi à l'aise dans un projet WinForms de vingt ans que dans .NET 10.</span><span lang="ar"><b>عشر سنوات في إبقاء برمجيات تعمل ليل نهار</b>، وكثير منها كود لم يرغب أحد في فتحه. درّس طلال كسيكسي <bdi class="nb" dir="ltr">VB.NET</bdi> و<bdi class="nb" dir="ltr">.NET</bdi> قبل أن يبني بهما أنظمة فعلية، ويعمل بالراحة نفسها في مشروع <bdi class="nb" dir="ltr">WinForms</bdi> عمره عشرون سنة وفي <bdi class="nb" dir="ltr">.NET 10</bdi>.</span></p>
+        <p><span lang="en">On one logistics database, a review like this one found 125 of 128 functions missing a single setting. That was the cause of the stuck orders, and it was fixed with a backup before every change.</span><span lang="fr">Sur la base d'un logisticien, un examen de ce type a trouvé un réglage manquant dans 125 des 128 fonctions. C'était la cause des commandes bloquées, corrigée avec une sauvegarde avant chaque changement.</span><span lang="ar">في قاعدة بيانات لشركة لوجستية، كشف فحص كهذا أن 125 دالة من أصل 128 ينقصها إعداد واحد. كان هذا سبب الطلبات العالقة، وأُصلح مع نسخة احتياطية قبل كل تعديل.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2><span lang="en">Questions</span><span lang="fr">Questions</span><span lang="ar">أسئلة</span></h2></div>
+      <div class="faq">
+        <details><summary><span lang="en">Do you need access to our live system?</span><span lang="fr">Avez-vous besoin d'accéder à notre système en production ?</span><span lang="ar">هل تحتاجون إلى الوصول إلى نظامنا الفعلي؟</span></summary><p><span lang="en">No. A copy of the code and a recent backup cover most of the check. If something can only be seen on the live system, read-only access is enough, and nothing is changed without your approval.</span><span lang="fr">Non. Une copie du code et une sauvegarde récente couvrent l'essentiel. Si un point ne se voit qu'en production, un accès en lecture suffit, et rien n'est modifié sans votre accord.</span><span lang="ar">لا. نسخة من الكود ونسخة احتياطية حديثة تكفيان لمعظم الفحص. وإن كان هناك ما لا يظهر إلا على النظام الفعلي، يكفينا وصول للقراءة فقط، ولا نغيّر شيئاً دون موافقتك.</span></p></details>
+        <details><summary><span lang="en">How is the price set?</span><span lang="fr">Comment le prix est-il fixé ?</span><span lang="ar">كيف يُحدَّد السعر؟</span></summary><p><span lang="en">After the first call, from the size of the code and the database. You get one fixed price in writing before anything starts, and it does not move.</span><span lang="fr">Après le premier échange, selon la taille du code et de la base. Vous recevez un prix fixe par écrit avant de commencer, et il ne bouge pas.</span><span lang="ar">بعد المكالمة الأولى، حسب حجم الكود وقاعدة البيانات. تحصل على سعر ثابت مكتوب قبل أن نبدأ، ولا يتغير بعد ذلك.</span></p></details>
+        <details><summary><span lang="en">Will you tell us to rewrite everything?</span><span lang="fr">Allez-vous nous conseiller de tout réécrire ?</span><span lang="ar">هل ستنصحوننا بإعادة كتابة كل شيء؟</span></summary><p><span lang="en">Rarely. A rewrite is the most expensive and risky option, so the roadmap starts with what keeps the system safe and running, and only suggests replacing parts where it clearly pays off.</span><span lang="fr">Rarement. Réécrire est l'option la plus chère et la plus risquée : la feuille de route commence par ce qui garde le système sûr et en marche, et ne propose de remplacer une partie que si cela vaut clairement la peine.</span><span lang="ar">نادراً. إعادة الكتابة أغلى الخيارات وأكثرها مخاطرة، لذلك تبدأ الخطة بما يحافظ على النظام آمناً ويعمل، ولا نقترح استبدال جزء إلا حين تكون الفائدة واضحة.</span></p></details>
+        <details><summary><span lang="en">Can you do the work afterwards?</span><span lang="fr">Pouvez-vous réaliser les travaux ensuite ?</span><span lang="ar">هل يمكنكم تنفيذ العمل بعد ذلك؟</span></summary><p><span lang="en">Yes, as a fixed-price phase or as ongoing support, whichever suits you. There is no obligation: the report is yours, written so that any competent team can follow it.</span><span lang="fr">Oui, en phase à prix fixe ou en accompagnement continu, selon ce qui vous convient. Sans engagement : le rapport vous appartient et toute équipe compétente peut le suivre.</span><span lang="ar">نعم، كمرحلة بسعر ثابت أو كدعم مستمر، كما يناسبك. ولا التزام عليك: التقرير ملكك، ومكتوب بحيث يستطيع أي فريق كفء أن يعمل به.</span></p></details>
+        <details><summary><span lang="en">Which technologies do you cover?</span><span lang="fr">Quelles technologies couvrez-vous ?</span><span lang="ar">ما التقنيات التي تغطونها؟</span></summary><p><span lang="en">C# and VB.NET, WinForms, ASP.NET Web Forms and MVC, .NET Framework and modern .NET, SQL Server, PostgreSQL, MySQL and Access.</span><span lang="fr">C# et VB.NET, WinForms, ASP.NET Web Forms et MVC, .NET Framework et .NET moderne, SQL Server, PostgreSQL, MySQL et Access.</span><span lang="ar"><bdi class="nb" dir="ltr">C#</bdi> و<bdi class="nb" dir="ltr">VB.NET</bdi>، و<bdi class="nb" dir="ltr">WinForms</bdi>، و<bdi class="nb" dir="ltr">ASP.NET Web Forms</bdi> و<bdi class="nb" dir="ltr">MVC</bdi>، و<bdi class="nb" dir="ltr">.NET Framework</bdi> والإصدارات الحديثة من <bdi class="nb" dir="ltr">.NET</bdi>، و<bdi class="nb" dir="ltr">SQL Server</bdi> و<bdi class="nb" dir="ltr">PostgreSQL</bdi> و<bdi class="nb" dir="ltr">MySQL</bdi> و<bdi class="nb" dir="ltr">Access</bdi>.</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="end">
+        <div>
+          <h2><span lang="en">Tell us what it runs on and what worries you.</span><span lang="fr">Dites-nous sur quoi elle tourne et ce qui vous inquiète.</span><span lang="ar">أخبرنا على ماذا يعمل نظامك وما الذي يقلقك فيه.</span></h2>
+          <p><span lang="en">A few lines are enough. We reply within one working day.</span><span lang="fr">Quelques lignes suffisent. Nous répondons sous un jour ouvré.</span><span lang="ar">بضعة أسطر تكفي، وسنردّ خلال يوم عمل.</span></p>
+        </div>
+        <div class="row">
+          <a class="btn btn-main" href="/#contact"><span lang="en">Write to us</span><span lang="fr">Écrivez-nous</span><span lang="ar">راسلنا</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-ghost-light" href="mailto:contact@cictnardc.net?subject=Legacy%20Health%20Check"><span class="ltr">contact@cictnardc.net</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="mark" aria-hidden="true" focusable="false"><defs><clipPath id="fm"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#fm)"><rect width="100" height="100" fill="#d6e2e5"/><circle cx="50" cy="54" r="25" fill="#e7a982"/><rect y="52" width="100" height="48" fill="#3d6d78"/><g stroke="#f1c09b" stroke-linecap="round" fill="none"><path d="M33 63h34" stroke-width="3.6"/><path d="M39 71.5h22" stroke-width="3.2"/><path d="M44.5 79.5h11" stroke-width="2.8"/></g><g stroke="#ffffff" stroke-opacity=".38" stroke-linecap="round" fill="none" stroke-width="2.2"><path d="M75 66h13M12 74h11M70 85h9"/></g></g></svg>CICTNA RDC</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#services"><span lang="en">Services</span><span lang="fr">Services</span><span lang="ar">الخدمات</span></a>
+      <a href="/#work"><span lang="en">Track record</span><span lang="fr">Expérience</span><span lang="ar">خبرتنا</span></a>
+      <a href="/portfolio/"><span lang="en">Portfolio</span><span lang="fr">Portfolio</span><span lang="ar">معرض الأعمال</span></a>
+      <a href="/#about"><span lang="en">About</span><span lang="fr">À propos</span><span lang="ar">من نحن</span></a>
+      <a href="/#faq"><span lang="en">FAQ</span><span lang="fr">FAQ</span><span lang="ar">أسئلة شائعة</span></a>
+      <a href="/#contact"><span lang="en">Contact</span><span lang="fr">Contact</span><span lang="ar">تواصل معنا</span></a>
+    </nav>
+    <div class="foot-social">
+      <a href="https://www.linkedin.com/in/ksiksi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.59h-4v-4.96c0-1.18-.02-2.7-1.7-2.7-1.7 0-1.96 1.28-1.96 2.61v5.05h-4v-11z"/></svg></a>
+      <a href="https://wa.me/33651287500" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.13-1.35A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.04.8.81-2.97-.2-.3a8.2 8.2 0 1 1 6.91 3.8zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62 1.52.66 2.12.71 2.88.6.46-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg></a>
+      <a href="mailto:contact@cictnardc.net" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+    </div>
+    <div class="foot-legal">
+      <span><span class="ltr">&copy; <span id="yr">2026</span> CICTNA RDC.</span> <span lang="en">All rights reserved.</span><span lang="fr">Tous droits réservés.</span><span lang="ar">جميع الحقوق محفوظة.</span></span>
+      <span><span lang="en">Working with clients around the globe.</span><span lang="fr">Avec des clients partout dans le monde.</span><span lang="ar">نعمل مع عملاء حول العالم.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.langs button'), LANGS=['en','fr','ar'];
+  var TITLES={en:'Legacy Health Check | CICTNA RDC',fr:'Bilan de santé applicatif | CICTNA RDC',ar:'فحص الأنظمة القديمة | CICTNA RDC'};
+  function set(l,remember){
+    if(LANGS.indexOf(l)<0) l='en';
+    root.setAttribute('data-lang',l); root.setAttribute('lang',l); root.setAttribute('dir', l==='ar'?'rtl':'ltr');
+    document.title=TITLES[l];
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===l));});
+    if(remember){ try{localStorage.setItem('lang',l);}catch(e){} }
+  }
+  var asked=null; try{asked=new URLSearchParams(location.search).get('lang');}catch(e){}
+  var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
+  var nav=(navigator.language||'').toLowerCase().slice(0,2);
+  if(asked && LANGS.indexOf(asked)>=0) set(asked,true); else set(saved || (LANGS.indexOf(nav)>=0 ? nav : 'en'), false);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true);});});
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

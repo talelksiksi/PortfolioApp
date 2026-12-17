@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Full-stack engineering with tech lead experience, from the browser down to the machine.">
 <meta name="twitter:image" content="https://cictnardc.net/og-image.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"CICTNA RDC","url":"https://cictnardc.net/","logo":"https://cictnardc.net/favicon.png","image":"https://cictnardc.net/og-image.png","email":"contact@cictnardc.net","telephone":["+33651287500","+21652132142"],"founder":{"@type":"Person","name":"Talel Ksiksi","jobTitle":"Principal Engineer","sameAs":["https://www.linkedin.com/in/ksiksi"]},"areaServed":["Europe","Middle East","North America"],"knowsLanguage":["en","fr","ar"],"sameAs":["https://www.linkedin.com/in/ksiksi"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"CICTNA RDC","url":"https://cictnardc.net/","logo":"https://cictnardc.net/favicon.png","image":"https://cictnardc.net/og-image.png","email":"contact@cictnardc.net","telephone":["+33651287500","+21652132142"],"founder":{"@type":"Person","name":"Talel Ksiksi","jobTitle":"Senior Software Engineer","sameAs":["https://www.linkedin.com/in/ksiksi"]},"areaServed":["Europe","Middle East","North America"],"knowsLanguage":["en","fr","ar"],"sameAs":["https://www.linkedin.com/in/ksiksi"]}
 </script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -193,6 +193,18 @@ h2{margin:0;font-size:clamp(1.5rem,2.7vw,2rem);line-height:1.12;font-weight:730;
 @media (max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.services{grid-template-columns:1fr}.svc{padding:15px}}
 
+/* two offers under the services */
+.offers{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.offer{border-radius:14px;border:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--mist)}
+.offer.legacy{background:linear-gradient(120deg,var(--dawn-soft),var(--mist) 70%);border-color:color-mix(in srgb,var(--dawn) 45%,var(--rule))}
+.offer-kind{align-self:flex-start;font-size:.75rem;font-weight:620;color:var(--sea-deep);background:var(--sea-soft);border-radius:999px;padding:2px 10px}
+.offer h3{margin:0;font-size:1.08rem;line-height:1.3;font-weight:700;font-variation-settings:"wdth" 104}
+.offer p{color:var(--stone);font-size:.93rem}
+.offer .go{margin-top:auto;padding-top:6px;font-weight:650;color:var(--sea-deep);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.offer .go:hover{text-decoration:underline}
+.offer .go svg{width:15px;height:15px}
+@media (max-width:760px){.offers{grid-template-columns:1fr}.offer{padding:15px}}
+
 /* process strip */
 .flow{margin-top:12px;border-radius:14px;background:linear-gradient(100deg,var(--sea-soft),var(--dawn-soft));border:1px solid var(--rule);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 26px;align-items:start}
 .flow-title{font-weight:700;font-variation-settings:"wdth" 108;font-size:1rem;max-width:9em;line-height:1.3;padding-top:2px}
@@ -310,7 +322,7 @@ footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var
     <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="mark" aria-hidden="true" focusable="false"><defs><clipPath id="hm"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#hm)"><rect width="100" height="100" fill="#d6e2e5"/><circle cx="50" cy="54" r="25" fill="#e7a982"/><rect y="52" width="100" height="48" fill="#3d6d78"/><g stroke="#f1c09b" stroke-linecap="round" fill="none"><path d="M33 63h34" stroke-width="3.6"/><path d="M39 71.5h22" stroke-width="3.2"/><path d="M44.5 79.5h11" stroke-width="2.8"/></g><g stroke="#ffffff" stroke-opacity=".38" stroke-linecap="round" fill="none" stroke-width="2.2"><path d="M75 66h13M12 74h11M70 85h9"/></g></g></svg>CICTNA RDC</a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="#services"><span lang="en">Services</span><span lang="fr">Services</span><span lang="ar">الخدمات</span></a>
-      <a class="link" href="#work"><span lang="en">Work</span><span lang="fr">Réalisations</span><span lang="ar">مشاريعنا</span></a>
+      <a class="link" href="#work"><span lang="en">Track record</span><span lang="fr">Expérience</span><span lang="ar">خبرتنا</span></a>
       <a class="link" href="/portfolio/"><span lang="en">Portfolio</span><span lang="fr">Portfolio</span><span lang="ar">معرض الأعمال</span></a>
       <a class="link" href="#about"><span lang="en">About</span><span lang="fr">À propos</span><span lang="ar">من نحن</span></a>
       <a class="link" href="#faq"><span lang="en">FAQ</span><span lang="fr">FAQ</span><span lang="ar">أسئلة شائعة</span></a>
@@ -426,6 +438,20 @@ footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var
           <p><span lang="en">PLC and OPC UA data delivered reliably to a database, a dashboard or a business system, with an alert when a signal stops. SCADA work when needed.</span><span lang="fr">Les données des automates et serveurs OPC UA acheminées de façon fiable vers une base, un tableau de bord ou un système de gestion, avec une alerte dès qu'une donnée manque. SCADA si besoin.</span><span lang="ar">نقرأ بيانات أجهزة PLC وخوادم <bdi class="nb">OPC UA</bdi> ونحفظها في قاعدة بيانات أو نعرضها على لوحة متابعة، وننبّهك فور انقطاع أي إشارة. ونعمل على أنظمة SCADA أيضاً.</span></p>
         </article>
       </div>
+      <div class="offers">
+        <article class="offer legacy">
+          <div class="offer-kind"><span lang="en">Legacy Health Check</span><span lang="fr">Bilan de santé applicatif</span><span lang="ar">Legacy Health Check</span></div>
+          <h3><span lang="en">An old .NET application or database the business depends on, and nobody wants to touch?</span><span lang="fr">Une vieille application .NET ou une base de données dont l'activité dépend, et que personne n'ose toucher ?</span><span lang="ar">برنامج <bdi class="nb" dir="ltr">.NET</bdi> قديم أو قاعدة بيانات يعتمد عليها عملك، ولا أحد يجرؤ على لمسها؟</span></h3>
+          <p><span lang="en">In a few working days you get a written picture of where it stands, what is risky, and a step-by-step plan to keep it running or move it forward. Fixed price, agreed before we start.</span><span lang="fr">En quelques jours ouvrés, vous recevez un état des lieux écrit, la liste des risques et un plan étape par étape pour la maintenir ou la faire évoluer. Prix fixe, convenu avant de commencer.</span><span lang="ar">خلال أيام عمل قليلة تحصل على تقرير مكتوب: أين يقف النظام، وما هي المخاطر، وخطة خطوة بخطوة لإبقائه يعمل أو لتطويره. بسعر ثابت نتفق عليه قبل البدء.</span></p>
+          <a class="go" href="/legacy-health-check/"><span lang="en">What the check covers</span><span lang="fr">Ce que couvre le bilan</span><span lang="ar">ماذا يشمل الفحص</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </article>
+        <article class="offer">
+          <div class="offer-kind"><span lang="en">For integrators and software teams</span><span lang="fr">Pour les intégrateurs et éditeurs</span><span lang="ar">لشركات التكامل وفرق البرمجة</span></div>
+          <h3><span lang="en">You keep the client. We deliver the piece you are short of, under your name.</span><span lang="fr">Vous gardez le client. Nous livrons la partie qui vous manque, sous votre nom.</span><span lang="ar">العميل يبقى عميلك، ونحن ننجز الجزء الذي ينقصك باسمك.</span></h3>
+          <p><span lang="en">The data logger after the SCADA handover, the ERP interface, the reports the end client asks for, the old .NET tool nobody has time for. Done remotely, documented for your team, and invisible to your client unless you want otherwise.</span><span lang="fr">L'historisation après la mise en service SCADA, l'interface ERP, les rapports demandés par le client final, le vieil outil .NET que personne n'a le temps de reprendre. À distance, documenté pour votre équipe, et invisible pour votre client si vous le souhaitez.</span><span lang="ar">حفظ البيانات وتقاريرها بعد تسليم نظام SCADA، أو الربط مع ERP، أو التقارير التي يطلبها العميل النهائي، أو أداة <bdi class="nb" dir="ltr">.NET</bdi> قديمة لا يجد فريقك وقتاً لها. نعمل عن بُعد، ونوثّق كل شيء لفريقك، ولا يرانا عميلك إلا إذا أردت ذلك.</span></p>
+          <a class="go" href="#contact"><span lang="en">Talk about a current project</span><span lang="fr">Parler d'un projet en cours</span><span lang="ar">حدّثنا عن مشروع حالي</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </article>
+      </div>
       <div class="flow">
         <div class="flow-title"><span lang="en">How a project runs</span><span lang="fr">Déroulement d'un projet</span><span lang="ar">خطوات العمل</span></div>
         <ol class="steps">
@@ -441,26 +467,26 @@ footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var
   <section id="work">
     <div class="wrap">
       <div class="sec-head">
-        <h2><span lang="en">Selected work</span><span lang="fr">Réalisations</span><span lang="ar">مشاريع أنجزناها</span></h2>
-        <p><span lang="en">Client names stay private. The work speaks for itself.</span><span lang="fr">Les noms des clients restent confidentiels. Le travail parle de lui-même.</span><span lang="ar">نحتفظ بأسماء عملائنا لأنفسنا، وهذه نماذج مما عملنا عليه.</span></p>
+        <h2><span lang="en">Track record</span><span lang="fr">Expérience</span><span lang="ar">من خبرتنا</span></h2>
+        <p><span lang="en">From ten years of production work by Talel Ksiksi, the engineer behind CICTNA RDC. Client names stay private.</span><span lang="fr">Dix ans de systèmes en production menés par Talel Ksiksi, l'ingénieur derrière CICTNA RDC. Les noms des clients restent confidentiels.</span><span lang="ar">من عشر سنوات قضاها طلال كسيكسي، المهندس الذي يقف وراء CICTNA RDC، على أنظمة تعمل فعلياً. ونحتفظ بأسماء العملاء لأنفسنا.</span></p>
       </div>
       <div class="cases">
         <article class="case">
           <div class="case-kind"><span lang="en">Industrial software</span><span lang="fr">Logiciel industriel</span><span lang="ar">برمجيات صناعية</span></div>
           <h3><span lang="en">Control software for automated storage machines</span><span lang="fr">Logiciel de pilotage de machines de stockage automatisées</span><span lang="ar">برنامج تشغيل آلات التخزين الآلي</span></h3>
-          <p><span lang="en">Built from a blank page to live sites: the machine model, PLC telegrams over TCP, OPC UA events, storage strategies and the link to each site's WMS.</span><span lang="fr">Développé de la page blanche aux sites en production : modèle de la machine, télégrammes automate sur TCP, événements OPC UA, stratégies de stockage et lien avec le WMS de chaque site.</span><span lang="ar">كتبنا البرنامج كاملاً من أول سطر: التواصل مع أجهزة PLC، أحداث <bdi class="nb">OPC UA</bdi>، خطط التخزين والاسترجاع، والربط مع نظام المستودع في كل موقع.</span></p>
+          <p><span lang="en">Built from a blank page to live sites: the machine model, PLC telegrams over TCP, OPC UA events, storage strategies and the link to each site's WMS.</span><span lang="fr">Développé de la page blanche aux sites en production : modèle de la machine, télégrammes automate sur TCP, événements OPC UA, stratégies de stockage et lien avec le WMS de chaque site.</span><span lang="ar">كُتب البرنامج كاملاً من أول سطر: التواصل مع أجهزة PLC، أحداث <bdi class="nb">OPC UA</bdi>، خطط التخزين والاسترجاع، والربط مع نظام المستودع في كل موقع.</span></p>
           <div class="case-out"><span lang="en">Running in Europe, the US and China</span><span lang="fr">En service en Europe, aux États-Unis et en Chine</span><span lang="ar">يعمل اليوم في أوروبا وأمريكا والصين</span></div>
         </article>
         <article class="case">
           <div class="case-kind"><span lang="en">PostgreSQL rescue</span><span lang="fr">Remise en état PostgreSQL</span><span lang="ar">قواعد بيانات</span></div>
           <h3><span lang="en">Bringing a failing logistics database back to health</span><span lang="fr">Remettre sur pied la base d'un logisticien</span><span lang="ar">إنقاذ قاعدة بيانات شركة لوجستية</span></h3>
-          <p><span lang="en">A forensic review found a missing search path in 125 of 128 functions, out-of-sync sequences and stale stock reservations. Every fix was made backup first and verified after.</span><span lang="fr">Une analyse approfondie a révélé un search path manquant dans 125 des 128 fonctions, des séquences désynchronisées et des réservations obsolètes. Chaque correction : sauvegarde d'abord, vérification ensuite.</span><span lang="ar">كان المخزون غير دقيق والطلبات تتوقف دون سبب واضح. وجدنا الخلل في 125 دالة من أصل 128 وأصلحناه خطوة خطوة، مع نسخة احتياطية قبل كل تعديل وتحقق بعده.</span></p>
+          <p><span lang="en">A forensic review found a missing search path in 125 of 128 functions, out-of-sync sequences and stale stock reservations. Every fix was made backup first and verified after.</span><span lang="fr">Une analyse approfondie a révélé un search path manquant dans 125 des 128 fonctions, des séquences désynchronisées et des réservations obsolètes. Chaque correction : sauvegarde d'abord, vérification ensuite.</span><span lang="ar">كان المخزون غير دقيق والطلبات تتوقف دون سبب واضح. وتبيّن أن الخلل في 125 دالة من أصل 128، فأُصلح خطوة خطوة، مع نسخة احتياطية قبل كل تعديل وتحقق بعده.</span></p>
           <div class="case-out"><span lang="en">Stuck orders cleared, stock back in line</span><span lang="fr">Commandes débloquées, stocks remis d'aplomb</span><span lang="ar">عادت الطلبات إلى مسارها والمخزون إلى دقته</span></div>
         </article>
         <article class="case">
           <div class="case-kind"><span lang="en">Web application</span><span lang="fr">Application web</span><span lang="ar">تطبيق ويب</span></div>
           <h3><span lang="en">A new warehouse management web application</span><span lang="fr">Une nouvelle application web de gestion d'entrepôt</span><span lang="ar">نظام جديد لإدارة المستودعات</span></h3>
-          <p><span lang="en">After the rescue we proposed a replacement, won the client over with mock-ups, then wrote the specification and the application in ASP.NET Core and PostgreSQL.</span><span lang="fr">Après le sauvetage, nous avons proposé un remplaçant, convaincu le client avec des maquettes, puis rédigé la spécification et développé l'application en ASP.NET Core et PostgreSQL.</span><span lang="ar">بعد إصلاح القاعدة القديمة اقترحنا على العميل نظاماً جديداً، وعرضنا عليه نماذج أولية فوافق، ثم كتبنا المواصفات وبنينا التطبيق بـ <bdi class="nb">ASP.NET Core</bdi> و PostgreSQL.</span></p>
+          <p><span lang="en">After the rescue came a proposal for a replacement: mock-ups that won the client over, then the specification and the application, in ASP.NET Core and PostgreSQL.</span><span lang="fr">Après le sauvetage est venue la proposition d'un remplaçant : des maquettes qui ont convaincu le client, puis la spécification et l'application, en ASP.NET Core et PostgreSQL.</span><span lang="ar">بعد إصلاح القاعدة القديمة جاء اقتراح نظام جديد: نماذج أولية أقنعت العميل، ثم المواصفات والتطبيق نفسه بـ <bdi class="nb">ASP.NET Core</bdi> و PostgreSQL.</span></p>
           <div class="case-out"><span lang="en">From idea to delivery by one engineer</span><span lang="fr">De l'idée à la livraison par un seul ingénieur</span><span lang="ar">من الفكرة إلى التسليم بمهندس واحد</span></div>
         </article>
         <article class="case">
@@ -487,7 +513,7 @@ footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var
           <img src="talel.jpg" width="150" height="150" alt="Talel Ksiksi">
           <div>
             <div class="who-name"><span lang="en">Talel Ksiksi</span><span lang="fr">Talel Ksiksi</span><span lang="ar">طلال كسيكسي</span></div>
-            <div class="who-role"><span lang="en">Principal engineer</span><span lang="fr">Ingénieur principal</span><span lang="ar">المهندس الرئيسي</span></div>
+            <div class="who-role"><span lang="en">Senior software engineer</span><span lang="fr">Ingénieur logiciel senior</span><span lang="ar">مهندس برمجيات</span></div>
             <a class="who-link" href="https://www.linkedin.com/in/ksiksi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.59h-4v-4.96c0-1.18-.02-2.7-1.7-2.7-1.7 0-1.96 1.28-1.96 2.61v5.05h-4v-11z"/></svg>LinkedIn</a>
           </div>
         </div>
@@ -576,7 +602,7 @@ footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var
     <div class="foot-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="mark" aria-hidden="true" focusable="false"><defs><clipPath id="fm"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#fm)"><rect width="100" height="100" fill="#d6e2e5"/><circle cx="50" cy="54" r="25" fill="#e7a982"/><rect y="52" width="100" height="48" fill="#3d6d78"/><g stroke="#f1c09b" stroke-linecap="round" fill="none"><path d="M33 63h34" stroke-width="3.6"/><path d="M39 71.5h22" stroke-width="3.2"/><path d="M44.5 79.5h11" stroke-width="2.8"/></g><g stroke="#ffffff" stroke-opacity=".38" stroke-linecap="round" fill="none" stroke-width="2.2"><path d="M75 66h13M12 74h11M70 85h9"/></g></g></svg>CICTNA RDC</div>
     <nav class="foot-links" aria-label="Footer">
       <a href="#services"><span lang="en">Services</span><span lang="fr">Services</span><span lang="ar">الخدمات</span></a>
-      <a href="#work"><span lang="en">Work</span><span lang="fr">Réalisations</span><span lang="ar">مشاريعنا</span></a>
+      <a href="#work"><span lang="en">Track record</span><span lang="fr">Expérience</span><span lang="ar">خبرتنا</span></a>
       <a href="/portfolio/"><span lang="en">Portfolio</span><span lang="fr">Portfolio</span><span lang="ar">معرض الأعمال</span></a>
       <a href="#about"><span lang="en">About</span><span lang="fr">À propos</span><span lang="ar">من نحن</span></a>
       <a href="#faq"><span lang="en">FAQ</span><span lang="fr">FAQ</span><span lang="ar">أسئلة شائعة</span></a>
@@ -589,7 +615,7 @@ footer{background:var(--deep-b);color:var(--deep-stone);border-top:1px solid var
     </div>
     <div class="foot-legal">
       <span><span class="ltr">&copy; <span id="yr">2026</span> CICTNA RDC.</span> <span lang="en">All rights reserved.</span><span lang="fr">Tous droits réservés.</span><span lang="ar">جميع الحقوق محفوظة.</span></span>
-      <span><span lang="en">Working with clients in Europe, the Gulf and North America.</span><span lang="fr">Avec des clients en Europe, dans le Golfe et en Amérique du Nord.</span><span lang="ar">عملاؤنا في أوروبا والخليج وأمريكا الشمالية.</span></span>
+      <span><span lang="en">Working with clients around the globe.</span><span lang="fr">Avec des clients partout dans le monde.</span><span lang="ar">نعمل مع عملاء حول العالم.</span></span>
     </div>
   </div>
 </footer>
