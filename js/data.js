@@ -522,7 +522,7 @@ window.TRACK = {
     { n: "10", en: "years building industrial control software", fr: "ans de logiciel de conduite industrielle", ar: "سنوات في بناء برمجيات التحكم الصناعي" },
     { n: "7", en: "live sites supported today", fr: "sites en exploitation supportés aujourd'hui", ar: "مواقع تعمل اليوم ونتولى دعمها" },
     { n: "3", en: "continents with running installations", fr: "continents avec des installations en service", ar: "قارات فيها منشآت تعمل" },
-    { n: "8", en: "industries, from pharma to airports", fr: "secteurs, de la pharmacie aux aéroports", ar: "قطاعات، من الأدوية إلى المطارات" },
+    { n: "9", en: "industries, from pharma to airports", fr: "secteurs, de la pharmacie aux aéroports", ar: "قطاعات، من الأدوية إلى المطارات" },
   ],
   work: [
     {
@@ -541,6 +541,15 @@ window.TRACK = {
         en: "Integrated our storage control software with the WMS supplied by a tier-one US systems integrator.",
         fr: "Intégration de notre logiciel de stockage avec le WMS fourni par un intégrateur américain de premier plan.",
         ar: "ربط برنامج التحكم في التخزين الذي نطوره بنظام WMS قدّمه مُكامِل أنظمة أمريكي من الصف الأول.",
+      },
+    },
+    {
+      sector: { en: "Postal · USA", fr: "Postal · États-Unis", ar: "البريد · الولايات المتحدة" },
+      title: { en: "Pilot system for a US postal operator", fr: "Projet pilote pour un opérateur postal américain", ar: "نظام تجريبي لمؤسسة بريدية أمريكية" },
+      text: {
+        en: "Worked on the software of a pilot installation in Virginia and supported it remotely.",
+        fr: "Développement sur le logiciel d'une installation pilote en Virginie, dont le support a été assuré à distance.",
+        ar: "العمل على برنامج منشأة تجريبية في ولاية فرجينيا، مع تولّي دعمها عن بُعد.",
       },
     },
     {
