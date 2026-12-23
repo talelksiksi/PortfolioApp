@@ -22,6 +22,7 @@ sub-path). Then commit and push. Cloudflare only copies files, it never builds.
 | Integration Toolkit | integration-toolkit | /portfolio/integration-toolkit/ |
 | Batch Dosing Gateway | this repo, `apps/batch-dosing-gateway` | /portfolio/batch-dosing-gateway/ |
 | Sheet to Database | this repo, `apps/sheet-to-database` | /portfolio/sheet-to-database/ |
+| Warqa PDF Editor | warqa (private; run `npm run build` there first) | /portfolio/pdf-editor/ |
 | OPC UA Explorer | opcua-explorer (its `src/OpcUaExplorer/wwwroot` folder; the page runs on a simulated plant when served without its service) | /portfolio/opcua-explorer/ |
 
 OPC UA Explorer is synced from the page folder of its own repo, so its listing
@@ -72,7 +73,7 @@ Every window has a shareable URL, handy for proposals and outreach emails:
 | Link | Opens |
 | --- | --- |
 | `/#projects` | Projects folder |
-| `/#project/<id>` | One project (`integration-toolkit`, `batch-dosing-gateway`, `opcua-explorer`, `plant-data-logger`, `warehouse-dashboard`, `spare-parts-store`, `gp-office`, `dental-clinic`, `projects-map`, `sheet-to-database`) |
+| `/#project/<id>` | One project (`integration-toolkit`, `batch-dosing-gateway`, `opcua-explorer`, `pdf-editor`, `plant-data-logger`, `warehouse-dashboard`, `spare-parts-store`, `gp-office`, `dental-clinic`, `projects-map`, `sheet-to-database`) |
 | `/#about` | About_Me.txt |
 | `/#services` | Hire_Us.hlp |
 | `/#contact` | Contact form |

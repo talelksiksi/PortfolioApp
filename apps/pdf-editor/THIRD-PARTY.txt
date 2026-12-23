@@ -1,0 +1,8 @@
+Warqa uses these open source components:
+pdf.js (Mozilla), Apache License 2.0, https://github.com/mozilla/pdf.js
+PDFium (Google), BSD 3-Clause and Apache License 2.0, https://pdfium.googlesource.com/pdfium/
+@embedpdf/pdfium (CloudPDF), MIT, https://github.com/embedpdf/embed-pdf-viewer
+@cantoo/pdf-lib and @pdf-lib/fontkit (Andrew Dillon, Cantoo Scribe), MIT, https://github.com/cantoo-scribe/pdf-lib
+fflate (Arjun Barrett), MIT, https://github.com/101arrowz/fflate
+bidi-js (Jason Johnston), MIT, https://github.com/lojjic/bidi-js
+Fonts: see fonts/LICENCE.txt

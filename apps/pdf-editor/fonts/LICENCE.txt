@@ -1,0 +1,7 @@
+Fonts shipped with this app, all under the SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Sans-*, Serif-*, Mono-*   Trimmed and renamed from the Liberation fonts, copyright Red Hat and Google
+IBMPlexSansArabic-*       Copyright IBM Corp.
+Amiri-*                   Copyright The Amiri Project Authors
+Archivo                   Copyright The Archivo Project Authors
+Caveat                    Copyright The Caveat Project Authors

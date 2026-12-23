@@ -1,0 +1,11 @@
+{
+  "name": "Warqa PDF editor", "short_name": "Warqa", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#eef2f1", "theme_color": "#3d6d78",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "file_handlers": [{ "action": "./", "accept": { "application/pdf": [".pdf"] } }],
+  "launch_handler": { "client_mode": "navigate-new" }
+}

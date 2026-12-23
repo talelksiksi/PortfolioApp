@@ -338,6 +338,37 @@ window.PROJECTS = [
     shot: "assets/shots/sheet-to-database.jpg",
   },
   {
+    id: "pdf-editor",
+    name: "Warqa PDF Editor",
+    file: "Warqa.exe",
+    icon: "chart",
+    category: { en: "Office tool", fr: "Outil de bureau", ar: "أداة مكتبية" },
+    year: "2026",
+    summary: {
+      en: "A PDF editor that runs in the browser: change text, sign, fill forms, merge and reorder pages, redact and protect. Files never leave the device. In English, French and Arabic.",
+      fr: "Un éditeur PDF dans le navigateur : corriger un texte, signer, remplir un formulaire, réunir et classer des pages, caviarder, protéger. Les fichiers restent sur l'appareil. En français, en anglais et en arabe.",
+      ar: "محرر PDF يعمل داخل المتصفح: تعديل النصوص، والتوقيع، وملء النماذج، وجمع الصفحات وترتيبها، والحجب والحماية. الملفات تبقى على الجهاز. بالعربية والفرنسية والإنجليزية.",
+    },
+    problem: {
+      en: "Full PDF editors are paid for by the seat, and the free websites ask you to upload contracts and ID papers to a server you know nothing about.",
+      fr: "Les bons éditeurs PDF se paient par poste, et les sites gratuits demandent d'envoyer contrats et pièces d'identité sur un serveur dont on ne sait rien.",
+      ar: "برامج PDF الكاملة تُدفع عن كل جهاز، والمواقع المجانية تطلب رفع العقود والوثائق الشخصية إلى خادم لا تعرف عنه شيئاً.",
+    },
+    solution: {
+      en: "Everything runs on the user's own machine, including the engine that takes text out of the page. Edited and redacted content is removed from the file, not hidden under a box, and the result is checked by automated tests on the saved PDF itself.",
+      fr: "Tout tourne sur la machine de l'utilisateur, y compris le moteur qui retire le texte de la page. Ce qui est corrigé ou caviardé sort vraiment du fichier au lieu d'être caché sous un cadre, et des tests automatiques le vérifient sur le PDF enregistré.",
+      ar: "كل شيء يعمل على جهاز المستخدم، حتى المحرك الذي ينزع النص من الصفحة. ما يُعدَّل أو يُحجب يخرج فعلاً من الملف ولا يُخفى تحت مربع، واختبارات آلية تتحقق من ذلك في الملف المحفوظ نفسه.",
+    },
+    highlights: {
+      en: ["Edit or remove original text", "Sign, stamp, highlight and fill forms", "Merge, split, reorder and crop pages", "Redaction that removes the content", "AES-256 passwords, installs and works offline"],
+      fr: ["Corriger ou retirer le texte d'origine", "Signer, tamponner, surligner, remplir", "Réunir, diviser, classer et rogner les pages", "Un caviardage qui supprime le contenu", "Mots de passe AES-256, installation et mode hors ligne"],
+      ar: ["تعديل النص الأصلي أو إزالته", "توقيع وختم وتظليل وملء النماذج", "جمع الصفحات وتقسيمها وترتيبها وقصها", "حجب يمحو المحتوى نهائياً", "كلمات مرور AES-256، ويُثبَّت ويعمل دون إنترنت"],
+    },
+    stack: ["JavaScript", "WebAssembly", "PDFium", "pdf.js"],
+    live: "https://cictnardc.net/portfolio/pdf-editor/",
+    shot: "assets/shots/pdf-editor.jpg",
+  },
+  {
     id: "spare-parts-store",
     name: "Plant Spare Parts Store",
     file: "SpareParts.app",
