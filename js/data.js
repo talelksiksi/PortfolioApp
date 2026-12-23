@@ -360,9 +360,9 @@ window.PROJECTS = [
       ar: "كل شيء يعمل على جهاز المستخدم، حتى المحرك الذي ينزع النص من الصفحة. ما يُعدَّل أو يُحجب يخرج فعلاً من الملف ولا يُخفى تحت مربع، واختبارات آلية تتحقق من ذلك في الملف المحفوظ نفسه.",
     },
     highlights: {
-      en: ["Edit or remove original text", "Sign, stamp, highlight and fill forms", "Merge, split, reorder and crop pages", "Redaction that removes the content", "AES-256 passwords, installs and works offline"],
-      fr: ["Corriger ou retirer le texte d'origine", "Signer, tamponner, surligner, remplir", "Réunir, diviser, classer et rogner les pages", "Un caviardage qui supprime le contenu", "Mots de passe AES-256, installation et mode hors ligne"],
-      ar: ["تعديل النص الأصلي أو إزالته", "توقيع وختم وتظليل وملء النماذج", "جمع الصفحات وتقسيمها وترتيبها وقصها", "حجب يمحو المحتوى نهائياً", "كلمات مرور AES-256، ويُثبَّت ويعمل دون إنترنت"],
+      en: ["Edit original text in its own typeface", "Read scans in three languages", "Sign, stamp, highlight and fill forms", "Merge, split, reorder and crop pages", "Redaction that removes the content", "AES-256 passwords, installs and works offline"],
+      fr: ["Corriger le texte dans sa police d'origine", "Lire les scans en trois langues", "Signer, tamponner, surligner, remplir", "Réunir, diviser, classer et rogner les pages", "Un caviardage qui supprime le contenu", "Mots de passe AES-256, installation et mode hors ligne"],
+      ar: ["تعديل النص الأصلي بخطه نفسه", "قراءة الصفحات الممسوحة بثلاث لغات", "توقيع وختم وتظليل وملء النماذج", "جمع الصفحات وتقسيمها وترتيبها وقصها", "حجب يمحو المحتوى نهائياً", "كلمات مرور AES-256، ويُثبَّت ويعمل دون إنترنت"],
     },
     stack: ["JavaScript", "WebAssembly", "PDFium", "pdf.js"],
     live: "https://cictnardc.net/portfolio/pdf-editor/",

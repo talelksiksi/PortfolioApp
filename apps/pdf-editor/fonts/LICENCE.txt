@@ -5,3 +5,7 @@ IBMPlexSansArabic-*       Copyright IBM Corp.
 Amiri-*                   Copyright The Amiri Project Authors
 Archivo                   Copyright The Archivo Project Authors
 Caveat                    Copyright The Caveat Project Authors
+
+In more/, trimmed and with adjusted line metrics:
+Carlito (tyPoland Lukasz Dziedzic), Caladea (Huerta Tipografica), Lato (tyPoland Lukasz Dziedzic), Roboto (The Roboto Project Authors),
+Open Sans (The Open Sans Project Authors), Gelasio (The Gelasio Project Authors), EB Garamond (The EB Garamond Project Authors), Montserrat (The Montserrat Project Authors)
